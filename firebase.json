@@ -1,0 +1,14 @@
+{
+  "hosting": [
+    {
+      "target": "marketing",
+      "source": "marketing-site",
+      "frameworksBackend": { "region": "us-central1" }
+    },
+    {
+      "target": "app",
+      "source": "member-app",
+      "frameworksBackend": { "region": "us-central1" }
+    }
+  ]
+}

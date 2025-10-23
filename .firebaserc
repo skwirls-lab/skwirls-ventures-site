@@ -1,0 +1,18 @@
+{
+  "projects": {
+    "default": "skwirls-ventures"
+  },
+  "targets": {
+    "skwirls-ventures": {
+      "hosting": {
+        "marketing": [
+          "skwirls-ventures"
+        ],
+        "app": [
+          "skwirls-app"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
