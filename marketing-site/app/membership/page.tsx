@@ -45,9 +45,6 @@ export default function Membership() {
             <Button href="/checkout/creator" variant="creative" className="w-full">
               Join as a Creator
             </Button>
-            <Button href="/membership#explorer" variant="dual" className="w-full">
-              Get Full Access
-            </Button>
           </div>
         </div>
 
@@ -80,9 +77,6 @@ export default function Membership() {
           <div className="mt-5 flex flex-wrap gap-3">
             <Button href="/checkout/builder" variant="tech" className="w-full">
               Join as a Builder
-            </Button>
-            <Button href="/membership#explorer" variant="dual" className="w-full">
-              Get Full Access
             </Button>
           </div>
         </div>

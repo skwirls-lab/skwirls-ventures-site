@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="max-w-6xl mx-auto px-6 py-10">{children}</main>
         <footer className="px-6 py-12 border-t border-barkSurface/80 mt-16">
           <div className="max-w-6xl mx-auto text-sm text-neutral-400">
-            © {new Date().getFullYear()} Skwirls Ventures, LLC • Built with Next.js
+            © {new Date().getFullYear()} Skwirls Ventures, LLC • Built with Context Engineering
           </div>
           <div className="mt-4 flex items-center gap-4 text-neutral-400">
             <span className="text-xs uppercase tracking-wide">Join the community</span>

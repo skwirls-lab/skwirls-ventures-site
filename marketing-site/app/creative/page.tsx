@@ -15,9 +15,8 @@ export default function Creative() {
         <div className="kicker">Creative</div>
         <h1 className="h1 font-[var(--font-playfair)]">The Creative Path</h1>
         <p className="lead">
-          Storytelling is my first love — from building Sylvanholt in{" "}
-          <em>The Burrowed Crown</em> to streaming with my sons. This page is
-          your guide to my creative world.
+          Stories, streams, and studio craft — built for a family-friendly community.
+          Explore the worlds I’m creating and the channels where we hang out.
         </p>
       </header>
 
@@ -43,7 +42,7 @@ export default function Creative() {
                 Read More (text tbd)
               </Button>
               <Button href="/membership" variant="creative">
-                Join as a Creator
+                BTS for Creators
               </Button>
             </div>
           </div>
@@ -60,16 +59,14 @@ export default function Creative() {
           <div className="order-1 md:order-2">
             <h2 className="h2">Streaming &amp; The Skwirls Nest</h2>
             <p className="text-neutral-300 mt-3">
-              I started streaming from hotel rooms. Now I run a home studio for
-              live streams, podcasts, and music. I teach the practical side —
-              gear that matters, the stuff that doesn’t, and how to build a
-              workflow you’ll actually use.
+              Streams, VODs, and videos with my sons. Cozy vibes, family-friendly chat,
+              and the occasional challenge run. Catch us live or dive into highlights.
             </p>
             <ul className="list-disc pl-5 mt-3 text-neutral-300 space-y-2">
-              <li>OBS scene setups &amp; hotkeys I rely on</li>
-              <li>Audio chain: mic → interface → DAW/plug-ins → stream</li>
-              <li>Lighting/camera that work in real rooms</li>
-              <li>Editing pipeline: rough cut → polish → publish</li>
+              <li>Live on Twitch with the Nest</li>
+              <li>YouTube highlights, VODs, and shorts</li>
+              <li>Podcast experiments and studio extras</li>
+              <li>Community-first atmosphere (be kind, have fun)</li>
             </ul>
             <div className="mt-5 flex flex-wrap gap-3">
               <Button href="https://twitch.tv" variant="neutral">
@@ -79,7 +76,7 @@ export default function Creative() {
                 YouTube
               </Button>
               <Button href="/membership" variant="creative">
-                Join as a Creator
+                BTS for Creators
               </Button>
             </div>
           </div>

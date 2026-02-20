@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Parchment page feel */
+html, body {
+  @apply bg-bark text-parchment;
+}
+
+/* “Codex” section card */
+.codex {
+  @apply rounded-2xl shadow-lore border border-black/10 bg-parchment text-ink;
+  background-image: radial-gradient(rgba(0,0,0,0.05) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+/* Heading utilities */
+.h1 { @apply text-4xl md:text-5xl font-display; }
+.h2 { @apply text-2xl md:text-3xl font-display; }
+.kicker { @apply text-xs tracking-widest uppercase text-ember/90; }
+.nav-link { @apply text-parchment/90 hover:text-ember transition; }
