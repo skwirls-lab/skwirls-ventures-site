@@ -1,0 +1,13 @@
+{
+  "name": "skwirls-marketing",
+  "local_port": 3000,
+  "entrypoint": "npm run dev",
+  "publish": {
+    "label": "skwirls-marketing",
+    "type": "http",
+    "entrypoint": "npm run start",
+    "env": {
+      "NODE_ENV": "production"
+    }
+  }
+}
