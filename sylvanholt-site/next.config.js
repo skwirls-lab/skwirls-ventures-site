@@ -5,7 +5,8 @@ const nextConfig = {
     outputFileTracingIncludes: {
       "/archives": ["./sylvanholt-world/**/*"],
       "/archives/[collection]": ["./sylvanholt-world/**/*"],
-      "/archives/[collection]/[slug]": ["./sylvanholt-world/**/*"]
+      "/archives/[collection]/[slug]": ["./sylvanholt-world/**/*"],
+      "/world-assets/[...path]": ["./sylvanholt-world/**/*"]
     }
   }
 };

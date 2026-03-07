@@ -45,12 +45,8 @@ export default async function EntryPage({ params }: { params: { collection: stri
       </header>
 
       <div className="grid lg:grid-cols-[1fr_320px] gap-6 items-start">
-        <article className="codex p-6 md:p-10">
-          <Markdown markdown={entry.content} />
-        </article>
-
         {metaEntries.length > 0 && (
-          <aside className="codex p-6 md:p-8 lg:sticky lg:top-24">
+          <aside className="codex p-6 md:p-8 lg:sticky lg:top-24 order-1 lg:order-2">
             <h2 className="text-lg font-display text-ink mb-4">Classification</h2>
             <div className="h-px resonance-accent opacity-25 rounded-full mb-4" />
             <dl className="space-y-3">
@@ -63,6 +59,10 @@ export default async function EntryPage({ params }: { params: { collection: stri
             </dl>
           </aside>
         )}
+
+        <article className="codex p-6 md:p-10 order-2 lg:order-1">
+          <Markdown markdown={entry.content} assetBasePath={collection.id} />
+        </article>
       </div>
     </div>
   );

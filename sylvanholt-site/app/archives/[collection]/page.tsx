@@ -32,7 +32,7 @@ export default async function CollectionPage({ params }: { params: { collection:
 
       {indexMarkdown && (
         <section className="codex p-6 md:p-8">
-          <Markdown markdown={indexMarkdown} />
+          <Markdown markdown={indexMarkdown} assetBasePath={collection.id} />
         </section>
       )}
 

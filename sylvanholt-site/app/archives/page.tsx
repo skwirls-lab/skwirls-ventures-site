@@ -12,6 +12,12 @@ export default async function ArchivesHome() {
         <p className="max-w-2xl mx-auto text-parchment/85">
           The roots remember. The song endures.
         </p>
+
+        <div className="pt-2 flex items-center justify-center gap-3 flex-wrap">
+          <Link href="/archives/search" className="root-cta">
+            Search the Archives
+          </Link>
+        </div>
       </header>
 
       <section className="grid md:grid-cols-2 gap-6">

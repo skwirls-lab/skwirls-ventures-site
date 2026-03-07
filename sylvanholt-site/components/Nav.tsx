@@ -13,8 +13,9 @@ export default function Nav() {
 
         <div className="hidden md:flex items-center gap-6">
           <Link href="/archives" className="nav-link">The Root Archives</Link>
-          <Link href="/lore" className="nav-link">Lore</Link>
-          <Link href="/tribes" className="nav-link">Tribes</Link>
+          <Link href="/burrowed-crown" className="nav-link">The Burrowed Crown</Link>
+          <Link href="/video-game-project" className="nav-link">Video Game Project</Link>
+          <Link href="/about" className="nav-link">About</Link>
         </div>
 
         <button
@@ -29,8 +30,9 @@ export default function Nav() {
         <div className="md:hidden border-t border-black/30">
           <div className="px-6 py-4 flex flex-col gap-2 bg-bark">
             <Link href="/archives" className="nav-link" onClick={() => setOpen(false)}>The Root Archives</Link>
-            <Link href="/lore" className="nav-link" onClick={() => setOpen(false)}>Lore</Link>
-            <Link href="/tribes" className="nav-link" onClick={() => setOpen(false)}>Tribes</Link>
+            <Link href="/burrowed-crown" className="nav-link" onClick={() => setOpen(false)}>The Burrowed Crown</Link>
+            <Link href="/video-game-project" className="nav-link" onClick={() => setOpen(false)}>Video Game Project</Link>
+            <Link href="/about" className="nav-link" onClick={() => setOpen(false)}>About</Link>
           </div>
         </div>
       )}
