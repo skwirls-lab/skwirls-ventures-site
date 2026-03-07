@@ -30,10 +30,10 @@ export default async function EntryPage({ params }: { params: { collection: stri
 
   return (
     <div className="space-y-8">
-      <nav className="text-sm text-parchment/70">
-        <Link href="/archives" className="hover:text-ember">The Root Archives</Link>
+      <nav className="archives-breadcrumbs">
+        <Link href="/archives">The Root Archives</Link>
         <span className="mx-2">/</span>
-        <Link href={`/archives/${collection.id}`} className="hover:text-ember">{collection.title}</Link>
+        <Link href={`/archives/${collection.id}`}>{collection.title}</Link>
         <span className="mx-2">/</span>
         <span className="text-parchment">{entry.title}</span>
       </nav>
@@ -41,6 +41,7 @@ export default async function EntryPage({ params }: { params: { collection: stri
       <header className="space-y-2">
         <p className="kicker">Archive Entry</p>
         <h1 className="h1">{entry.title}</h1>
+        <div className="h-px resonance-accent opacity-40 rounded-full" />
       </header>
 
       <div className="grid lg:grid-cols-[1fr_320px] gap-6 items-start">
@@ -49,8 +50,9 @@ export default async function EntryPage({ params }: { params: { collection: stri
         </article>
 
         {metaEntries.length > 0 && (
-          <aside className="codex p-6 md:p-8">
+          <aside className="codex p-6 md:p-8 lg:sticky lg:top-24">
             <h2 className="text-lg font-display text-ink mb-4">Classification</h2>
+            <div className="h-px resonance-accent opacity-25 rounded-full mb-4" />
             <dl className="space-y-3">
               {metaEntries.map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[120px_1fr] gap-3">

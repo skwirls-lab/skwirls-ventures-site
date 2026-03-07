@@ -18,8 +18,8 @@ export default async function CollectionPage({ params }: { params: { collection:
 
   return (
     <div className="space-y-8">
-      <nav className="text-sm text-parchment/70">
-        <Link href="/archives" className="hover:text-ember">The Root Archives</Link>
+      <nav className="archives-breadcrumbs">
+        <Link href="/archives">The Root Archives</Link>
         <span className="mx-2">/</span>
         <span className="text-parchment">{collection.title}</span>
       </nav>
@@ -27,6 +27,7 @@ export default async function CollectionPage({ params }: { params: { collection:
       <header className="space-y-2">
         <p className="kicker">Archive Branch</p>
         <h1 className="h1">{collection.title}</h1>
+        <div className="h-px resonance-accent opacity-40 rounded-full" />
       </header>
 
       {indexMarkdown && (
