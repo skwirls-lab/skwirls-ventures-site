@@ -38,11 +38,11 @@ export default function Creative() {
               <li>Publishing notes: formatting, ISBNs, storefronts, launch</li>
             </ul>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Button href="https://www.amazon.com" variant="neutral">
-                Read More (text tbd)
-              </Button>
               <Button href="/membership" variant="creative">
                 BTS for Creators
+              </Button>
+              <Button href="https://www.amazon.com" variant="neutral">
+                Read More (text tbd)
               </Button>
             </div>
           </div>
@@ -69,14 +69,14 @@ export default function Creative() {
               <li>Community-first atmosphere (be kind, have fun)</li>
             </ul>
             <div className="mt-5 flex flex-wrap gap-3">
+              <Button href="/membership" variant="creative">
+                BTS for Creators
+              </Button>
               <Button href="https://twitch.tv" variant="neutral">
                 Twitch
               </Button>
               <Button href="https://youtube.com" variant="neutral">
                 YouTube
-              </Button>
-              <Button href="/membership" variant="creative">
-                BTS for Creators
               </Button>
             </div>
           </div>
@@ -87,7 +87,7 @@ export default function Creative() {
       <section className="section">
         <div className="section-pad text-center">
           <h2 className="h2">
-            Why join as a <span className="text-ember">Creator</span>?
+            Already part of the Nest? Go deeper.
           </h2>
           <p className="text-neutral-300 mt-3">
             Practical walkthroughs, gear breakdowns, and behind-the-scenes notes

@@ -18,6 +18,8 @@ A Shryg scout with a haunted past.
 
 Tobias was born in Alderfen, a small marsh village. His home was destroyed by bandits — not Noctis forces. He hid while his family burned, carrying deep survivor's guilt.
 
+He told himself the lie for years: that Alderfen fell to Noctimancy. But the truth was harder: bandits burned his home, and he did nothing but hide.
+
 ## Story Arc
 
 ### Book I
@@ -33,3 +35,5 @@ Tobias was born in Alderfen, a small marsh village. His home was destroyed by ba
 2. **Contact with Malakar** — In the Hollow Glade, uses the Whisperglass to contact Malakar directly, proposing a "test" for Silas: force him to rise or fail.
 3. **The Ambush** — Malakar accepts the proposal and ambushes the group the next morning as they leave the Hollow Glade.
 4. **Silas Surrenders** — Silas chooses to surrender himself to save his friends.
+5. **Confession** — After Silas surrenders, Tobias confesses the full truth to Liora: Alderfen was destroyed by bandits, not Noctis. He hid while his family died. He wanted Silas to be a weapon.
+6. **Attuning** — Oren attunes Tobias's short sword using the pure Resonant Anvil. The blade gains golden lattice threadwork.

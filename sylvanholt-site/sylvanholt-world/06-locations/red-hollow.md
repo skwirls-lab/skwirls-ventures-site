@@ -3,25 +3,29 @@ title: Red Hollow
 type: location
 status: canon
 novel_canon: true
-tags: [stronghold, corrupted, Noctis]
+tags: [tunnels, abandoned, dangerous]
 ---
 
 # Red Hollow
 
-A hidden Noctimantic stronghold where Malakar conducts experiments on captured tribespeople.
+An abandoned mining settlement/tunnel system south of the Deadwood.
 
 ## Description
 
-A fortified compound built into a cavern system, marked by red-lit torches and corrupted rootlines. Used as a base for Malakar's operations in the southern territories.
+- Once a thriving mining settlement before the Shattering of Stonehold
+- Now consists only of tunnels beneath the earth
+- Dangerous and forgotten
+- Passable tunnels weave like veins beneath the Deadwood's southern edge
+- Some paths surface within a day's march of the Hollow Spire's perimeter
+
+## History
+
+Stonehold fell when the Song first began to fade. The tunnels have been abandoned ever since.
 
 ## Book II
 
-Tobias has been communicating with Malakar via Whisperglass, proposing a "test" for Silas. Malakar's forces intercept the group at the edge of the Hollow Glade.
-
-## Significance
-
-Red Hollow represents the corruption spreading through Sylvanholt— experimentation, twisted resonance, and Noctis's reach into the heart of the forest.
+Oren directs Liora, Ephraim, and Tobias to use Red Hollow as a hidden path to approach the Hollow Spire undetected, rather than traveling on open roads where they'd be ambushed.
 
 ## First Appearance
 
-Book II (mentioned in character updates)
+Book II, Chapter X

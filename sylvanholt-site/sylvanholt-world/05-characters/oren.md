@@ -31,6 +31,12 @@ Oren reveals crucial lore to Silas about:
 
 He also shows Silas a hidden tablet that reveals the Crown requires the Heir's sacrifice to work.
 
+After Silas's surrender, Oren:
+- Shows the party the pure Resonant Anvil (untwisted, uncorrupted)
+- Attunes Liora's staff, Ephraim's hammer, and Tobias's sword
+- Reveals lore about the Skyryn and the Unsung (tribes twisted by weakened Song)
+- Directs the rescue party to use Red Hollow tunnels to approach the Spire
+
 # First Appearance
 
 Book II, Chapter IV
