@@ -41,6 +41,7 @@ Ephraim is Timberdeep's chief of security — a battle-hardened warrior who init
 - **Hollow Glade** — Present when Oren reveals the truth about the Crown
 - **Silas's Surrender** — Witnesses Silas surrender to Malakar; is part of the group allowed to go free
 - **Attuning** — Oren attunes Ephraim's hammer using the pure Resonant Anvil. Old runes etch into the metal; the hammer now sings with golden resonance.
+- **Red Hollow** — Travels with Liora and Tobias through the Red Hollow tunnels to approach the Hollow Spire
 
 ## Abilities
 

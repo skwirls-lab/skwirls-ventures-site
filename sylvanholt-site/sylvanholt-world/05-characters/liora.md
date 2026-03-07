@@ -43,6 +43,7 @@ She saved Silas's life after he collapsed near the Deeprest tunnels with a Bligh
 - **Silas's Surrender** — Witnesses Silas surrender to Malakar to save his friends
 - **Tobias's Confession** — Tobias confesses his full backstory. Liora offers compassion instead of judgment.
 - **Attuning** — Oren attunes Liora's staff using the pure Resonant Anvil. The root-crystal blazes brighter with intricate patterns.
+- **Red Hollow** — Travels with Ephraim and Tobias through the Red Hollow tunnels to approach the Hollow Spire
 
 ## Abilities
 

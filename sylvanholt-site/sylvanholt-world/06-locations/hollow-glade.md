@@ -33,6 +33,8 @@ Oren brings Silas here to teach him the truth about:
 
 He reveals the tablet showing the Crown requires the Heir's sacrifice.
 
+After Silas surrenders to Malakar, the remaining party (Liora, Ephraim, Tobias) returns to the Hollow Glade. Oren attunes their weapons using a pure Resonant Anvil. He then directs them to use the Red Hollow tunnels to approach the Spire undetected.
+
 # First Appearance
 
 Book II, Chapter IV
