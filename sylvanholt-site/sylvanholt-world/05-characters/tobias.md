@@ -38,3 +38,4 @@ He told himself the lie for years: that Alderfen fell to Noctimancy. But the tru
 5. **Confession** — After Silas surrenders, Tobias confesses the full truth to Liora: Alderfen was destroyed by bandits, not Noctis. He hid while his family died. He wanted Silas to be a weapon.
 6. **Attuning** — Oren attunes Tobias's short sword using the pure Resonant Anvil. The blade gains golden lattice threadwork.
 7. **Red Hollow** — Travels with Liora and Ephraim through the Red Hollow tunnels to approach the Hollow Spire. Battles corrupted creatures and the Hollowborn beast.
+8. **Escape to Deadwood** — Escapes the collapsing tunnel and emerges in the Deadwood, seeing the Hollow Spire on the horizon.

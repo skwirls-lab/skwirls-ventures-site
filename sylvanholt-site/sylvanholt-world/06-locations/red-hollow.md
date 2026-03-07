@@ -24,19 +24,11 @@ Stonehold fell when the Song first began to fade. The tunnels have been abandone
 
 ## Book II
 
-Oren directs Liora, Ephraim, and Tobias to use Red Hollow as a hidden path to approach the Hollow Spire undetected, rather than traveling on open roads where they'd be ambushed.
+Oren directs Liora, Ephraim, and Tobias to use Red Hollow as a hidden path to approach the Hollow Spire undetected. The party enters the tunnels and battles corrupted creatures.
 
-The party descends into the tunnels and faces multiple attacks from corrupted creatures - twisted remnants of tribes, failed experiments abandoned by Noctis. The creatures coordinate like soldiers.
+In the depths, they discover an ancient laboratory where experiments once twisted the Song. Liora's vision reveals desperate researchers trying to stabilize something that "wasn't stable."
 
-They discover cocoons lining the walls - dozens of failed experiments, creatures that were abandoned when they broke.
-
-### Liora's Vision
-
-When Liora touches a corrupted root, she experiences a vision revealing this was once a Sanctuary before Noctis corrupted it. She feels the roots being severed, creatures being turned into "Unsung" - stripped of their connection to the Song.
-
-### The Hollowborn Beast
-
-Deeper in the tunnels, the party encounters the Hollowborn - a multi-limbed creature that hunts them through violet mist. It plays with them rather than attacking directly. They wound it but don't kill it; it retreats deeper to wait.
+The Hollowborn serpent creature returns and wakes the cocooned failed experiments. After a desperate battle, the party escapes the collapsing tunnel and emerges in the Deadwood, seeing the Hollow Spire on the horizon.
 
 ## First Appearance
 

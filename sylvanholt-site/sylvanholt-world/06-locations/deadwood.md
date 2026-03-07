@@ -3,28 +3,29 @@ title: Deadwood
 type: location
 status: canon
 novel_canon: true
-tags: [corrupted, dangerous, northern]
+tags: [corrupted, northern, wilderness]
 ---
 
 # Deadwood
 
-The corrupted lands beyond **Briarwatch** — an area consumed by Noctimantic decay.
+A desolate region of dead trees and corrupted land north of Red Hollow, surrounding the Hollow Spire.
 
 ## Description
 
-- Dense, twisted forest where the Song has been silenced
-- Dark, oppressive atmosphere
-- Home to corrupted creatures
-- The boundary is held by Briarwatch
+- Endless skeletal trees with gray, flaking bark
+- Limbs like broken fingers clawing at the pale sky
+- Brittle, cracked earth
+- Ash-colored sky
+- The corrupted heart of Noctis's territory
 
-## History
+## Significance
 
-The Deadwood rose after the Night of Hollow Flames — consumed by Noctis's corruption. Briarwatch stands as the last fortress holding the line against its spread.
+The Deadwood represents the corruption spreading from the Hollow Spire — a land where the Song has been silenced.
 
 ## Book II
 
-Mentioned as the threat beyond Briarwatch. The journey north toward the Crown passes through or near these lands.
+Liora, Ephraim, and Tobias emerge from the Red Hollow tunnels here after escaping the Hollowborn. From here, they can see the Hollow Spire on the horizon, their destination to rescue Silas.
 
 ## First Appearance
 
-Book II
+Book II, Chapter XIV
