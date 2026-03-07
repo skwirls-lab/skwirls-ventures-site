@@ -1,27 +1,31 @@
 import type { Config } from "tailwindcss";
+import typography from "@tailwindcss/typography";
 
 export default {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        bark: "#0b0c10",        // deep background
-        parchment: "#f3eee3",   // parchment base
-        moss: "#3d6a4b",        // deep green
-        ember: "#e6a93a",       // soft gold accent
-        ink: "#1f1c1a"          // dark text over parchment
+        bark: "#0F2A1F", // Deep Forest Green
+        moss: "#2E4A3F", // Moss Green
+        barkBrown: "#3A2C22", // Bark Brown
+        ember: "#D4A73C", // First Oak Gold
+        amber: "#E7C768", // Sunlit Amber
+        songBlue: "#3FA9F5", // Song Blue
+        azureFlame: "#1E6BFF", // Azure Flame
+        parchment: "#E6E1D3", // Ancient Parchment
+        stone: "#4B4F52", // Stone Gray
+        ink: "#1f1c1a" // Dark text over parchment
       },
       fontFamily: {
-        display: ["'Playfair Display'", "serif"],
-        body: ["Inter", "system-ui", "sans-serif"]
+        display: ["var(--font-display)", "serif"],
+        body: ["var(--font-body)", "serif"]
       },
       boxShadow: {
         lore: "0 0 0 1px rgba(31,28,26,0.08), 0 8px 40px rgba(0,0,0,0.25)"
       },
-      backgroundImage: {
-        parchment: "url('/textures/parchment.jpg')"
-      }
+      backgroundImage: {}
     }
   },
-  plugins: []
+  plugins: [typography]
 } satisfies Config;

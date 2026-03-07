@@ -7,11 +7,63 @@ html, body {
   @apply bg-bark text-parchment;
 }
 
+.sacred-phrase {
+  background: linear-gradient(180deg, rgba(231, 199, 104, 1), rgba(212, 167, 60, 1));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.35),
+    0 0 18px rgba(212, 167, 60, 0.22),
+    0 0 26px rgba(63, 169, 245, 0.10);
+}
+
+body {
+  @apply font-body;
+  background-image:
+    radial-gradient(1200px 800px at 20% 10%, rgba(212, 167, 60, 0.14), transparent 55%),
+    radial-gradient(900px 700px at 80% 30%, rgba(63, 169, 245, 0.10), transparent 60%),
+    radial-gradient(700px 500px at 40% 85%, rgba(46, 74, 63, 0.45), transparent 60%),
+    linear-gradient(180deg, rgba(11, 20, 16, 0.15), rgba(11, 20, 16, 0.7));
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(212, 167, 60, 0.10) 1px, transparent 1px),
+    radial-gradient(rgba(63, 169, 245, 0.08) 1px, transparent 1px);
+  background-size: 140px 140px, 220px 220px;
+  background-position: 10px 10px, 40px 80px;
+  opacity: 0.35;
+}
+
 /* “Codex” section card */
 .codex {
-  @apply rounded-2xl shadow-lore border border-black/10 bg-parchment text-ink;
-  background-image: radial-gradient(rgba(0,0,0,0.05) 1px, transparent 1px);
-  background-size: 6px 6px;
+  @apply rounded-2xl shadow-lore border border-barkBrown/50 bg-parchment text-ink;
+  background-image:
+    linear-gradient(135deg, rgba(212, 167, 60, 0.10), transparent 55%),
+    linear-gradient(315deg, rgba(63, 169, 245, 0.08), transparent 45%);
+}
+
+.root-cta {
+  @apply inline-flex items-center justify-center rounded-xl px-6 py-3 font-display tracking-wide;
+  @apply bg-barkBrown text-parchment border border-ember/50 shadow-lore;
+}
+
+.root-cta:hover {
+  box-shadow:
+    0 0 0 1px rgba(212, 167, 60, 0.35),
+    0 10px 50px rgba(0, 0, 0, 0.35),
+    0 0 22px rgba(63, 169, 245, 0.18);
+}
+
+.archives-prose {
+  @apply prose max-w-none;
 }
 
 /* Heading utilities */

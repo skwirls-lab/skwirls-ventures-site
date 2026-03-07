@@ -1,26 +1,36 @@
 import LoreCard from "@/components/LoreCard";
+import Link from "next/link";
 
 export default function Home() {
   return (
     <div className="space-y-8">
-      <header className="text-center space-y-3">
+      <header className="text-center space-y-5">
         <div className="kicker">Sylvanholt</div>
-        <h1 className="h1">Where the First Song once echoed</h1>
-        <p className="max-w-2xl mx-auto text-parchment/80">
-          Explore the realms, tribes, and histories that shape <em>The Burrowed Crown</em>.
-          This is the living codex—built as the world grows.
+        <p className="font-display tracking-wide text-ember/95 sacred-phrase">
+          Shae Ul&apos;Kel. Il&apos;Aelin.
         </p>
+        <h1 className="h1">The Roots Remember. The Song Endures.</h1>
+        <p className="max-w-2xl mx-auto text-parchment/85">
+          Beneath the First Oak lies a living archive—memory carried through root and resonance.
+          Step softly. Read what the roots preserved.
+        </p>
+
+        <div className="pt-2">
+          <Link href="/archives" className="root-cta">
+            Enter the Root Archives
+          </Link>
+        </div>
       </header>
 
       <div className="grid md:grid-cols-3 gap-6">
-        <LoreCard eyebrow="Cosmology" title="The First Song">
-          <p>Before crowns and kingdoms, there was the Song—binding light to life.</p>
+        <LoreCard eyebrow="Branch" title="Lore">
+          <p>Origins, echoes, and the silence that followed.</p>
         </LoreCard>
-        <LoreCard eyebrow="Peoples" title="The Tribes">
-          <p>From the Skwirl of the high boughs to the Mycen below—meet the Children of the First Oak.</p>
+        <LoreCard eyebrow="Branch" title="Tribes">
+          <p>Children of the First Oak—cultures, clans, and the marks they carry.</p>
         </LoreCard>
-        <LoreCard eyebrow="History" title="The River Wars">
-          <p>When rivers ran red and treaties broke—how the lowlands were lost.</p>
+        <LoreCard eyebrow="Branch" title="Locations">
+          <p>Glades, warrens, holds, and places where the root-network thins.</p>
         </LoreCard>
       </div>
     </div>
