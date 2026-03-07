@@ -34,7 +34,11 @@ Nyra is one of Brackenhold's best scouts — daring, athletic, and fiercely inde
 
 ### Book II
 
-Nyra is being held in the **Hollow Spire** when Silas is captured. They reunite during his imprisonment and escape together with the other prisoners.
+- **Hollow Spire Captivity** — Held prisoner in the Hollow Spire
+- **Reunion** — Reunites with Silas when he is captured and brought to the Spire
+- **Escape** — Fights alongside Silas through the Spire, using her bow and combat skills
+- **Thornrunner Ride** — Escapes on a Thornrunner, pursued by Skyryn. Flies through the Deepwood to escape the Skyryn.
+- **Tobias's Death** — Witnesses Tobias die from his wounds after the escape
 
 > Note: The Character Compendium incorrectly listed Nyra as Silas's sister — this is NOT canon.
 

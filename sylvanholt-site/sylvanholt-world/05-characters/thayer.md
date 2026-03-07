@@ -16,9 +16,13 @@ Leader of the Briarwatch resistance team that rescues Silas from the Hollow Spir
 
 Thayer commands the Thornrunner riders from Briarwatch. He is a skilled mage who can conjure Ardenfire and uses a magical seed to signal the Thornrunners to the rescue platform.
 
-## Book II
+## Story Arc
 
-Thayer leads the rescue mission to extract Silas from the Hollow Spire. He coordinates the escape, signals the Thornrunners with a magical seed, and helps fight off Malakar's forces during the platform battle. He rides a Thornrunner to escape with the group.
+### Book II
+
+- **Rescue Mission** — Leads the Briarwatch team to rescue Silas from the Hollow Spire
+- **Healer** — Uses golden Ardenfire to heal the wounded, including Tobias after the escape
+- **Thornrunner Guide** — Guides the escape party using Thornrunners
 
 ## First Appearance
 
