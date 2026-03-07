@@ -51,6 +51,7 @@ He knows Yrenna from before — she was at his village the night it was destroye
 3. **The Ambush** — Positions forces at the edge of the Hollow Glade; intercepts Silas's group as they leave
 4. **Terms** — Offers Silas a choice: surrender willingly, or everyone dies
 5. **Silas Surrenders** — Silas accepts the terms to save his friends
+6. **Reports to Noctis** — Updates the Pale Rat King on siege progress (Frostmere resists, Gullmere fallen, Stonebarrow surrounded); discusses Silas's captivity and the plan to break him psychologically
 
 ## Abilities
 
