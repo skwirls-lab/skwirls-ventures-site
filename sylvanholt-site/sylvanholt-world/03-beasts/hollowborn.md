@@ -3,32 +3,35 @@ title: Hollowborn
 type: creature
 status: canon
 novel_canon: true
-tags: [corrupted, shadow, Noctis, experiment]
+tags: [corrupted, experiment, Noctis]
 ---
 
 # Hollowborn
 
-A terrifying shadow creature created through twisted experiments in the ancient lab beneath the Hollow Spire.
+A corrupted creature that inhabits the depths of Red Hollow.
 
 ## Description
 
-- Born from corrupted resonance experiments
-- Appears as a swirling violet-black mist with a serpentine tail
-- Moves silently, stalking prey rather than attacking outright
-- Can manipulate the Song's interference — weaponizing the fractured resonance against victims
-- Commands failed experiments (twisted creatures from cocoons)
+The Hollowborn is a multi-limbed creature that hunts through violet mist. It has:
+- A long, sinewy body
+- Too many eyes
+- A lashing tail with a pulsing violet tip like a lure
+- Claws that glow with corrupted energy
 
-## Abilities
+## Behavior
 
-- **Shadow Mist** — Transforms into corrosive violet mist
-- **Song Disruption** — Creates static/fractured resonance that hurts those attuned to the Song
-- **Herding** — Drives prey rather than attacking directly, corralling them into traps
-- **Waking the Failed** — Can rouse the cocooned experiments to attack
+The Hollowborn does not attack directly - it plays with its prey, hunting them through the mist like a cat with mice. It coordinates with failed experiments and corrupted creatures.
 
 ## Book II
 
-Liora, Tobias, and Ephraim encounter the Hollowborn in the ancient lab beneath the Hollow Spire. It stalks and herds them through the tunnels, eventually forcing them to flee toward the surface. They escape with the rescued Silas.
+Liora, Ephraim, and Tobias encounter the Hollowborn deep in the Red Hollow tunnels. The creature hunts them through violet mist, toying with them rather than delivering killing blows.
+
+They wound the Hollowborn but don't kill it. It retreats deeper into the tunnels to wait for them.
+
+## Significance
+
+The Hollowborn represents Noctis's corrupted experimentation - turning creatures (and potentially tribes) into weapons, then abandoning them when they break. It is one of the "Unsung" - creatures stripped of their connection to the First Song.
 
 ## First Appearance
 
-Book II, Chapter XIV
+Book II, Chapter XII
