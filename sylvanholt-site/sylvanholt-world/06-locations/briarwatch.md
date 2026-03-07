@@ -3,30 +3,28 @@ title: Briarwatch
 type: location
 status: canon
 novel_canon: true
-tags: [fortress, sanctuary, Veylin, Thornrunners]
+tags: [fortress, sanctuary, northern, resistance]
 ---
 
 # Briarwatch
 
-The last fortress standing against the **Deadwood** — a sanctuary turned military stronghold.
+A fortress-sanctuary located in the northern territories, beyond the Deadwood. One of the few places where the Song still resonates and where the Thornrunners dwell.
 
 ## Description
 
-- Built on the ruins of an ancient sanctuary (had a different name before the Night of Hollow Flames)
-- Located at the edge of the **Deadwood**
-- Massive stone walls reinforced with rootwood
-- Home to Veylin defenders and their bonded **Thornrunners**
-- The roots still hum here — one of the few places where the Song persists
-- The **Thornrunners** — giant thorned creatures — answer the Song and bond with riders
+- Built on the old stones of a pre-Noctimancy sanctuary
+- Home to the Thornrunners — wild creatures bonded to the people through the Song
+- A stronghold of resistance against Noctis
+- The roots still hum here — one of the last sanctuaries
 
 ## History
 
-Before the Night of Hollow Flames, Briarwatch was simply a sanctuary. When the Deadwood rose to consume the world, the people stayed and transformed it into a fortress, keeping the flame alive.
+Before the Night of Hollow Flames, it was known by a different name. When the Deadwood rose to devour the world, the people stayed. They built their fortress on the old stones and kept the flame alive. The Thornrunners — even the wild ones — stayed with them.
 
 ## Book II
 
-After escaping the Hollow Spire, Silas and the rescue party arrive at Briarwatch. Elder Sarnel welcomes them and provides Thornrunners for the journey north toward the Crown.
+The rescue party from Briarwatch (Thayer, Garrun, Brima, Nol, Vexil) rescues Silas from the Hollow Spire. After escaping, Silas and the group travel to Briarwatch to recover and prepare for the journey north to find the Burrowed Crown.
 
 ## First Appearance
 
-Book II
+Book II, Chapter XIX
