@@ -39,6 +39,9 @@ He told himself the lie for years: that Alderfen fell to Noctimancy. But the tru
 6. **Attuning** — Oren attunes Tobias's short sword using the pure Resonant Anvil. The blade gains golden lattice threadwork.
 7. **Red Hollow** — Travels with Liora and Ephraim through the Red Hollow tunnels to approach the Hollow Spire. Battles corrupted creatures and the Hollowborn beast.
 8. **Escape to Deadwood** — Escapes the collapsing tunnel and emerges in the Deadwood, seeing the Hollow Spire on the horizon.
-- **Hollow Spire Infiltration** — Battles through the Spire to rescue Silas and Nyra.
-- **Thornrunner Escape** — Rides a Thornrunner to escape the Spire. Is stabbed in the back by Malakar's javelin during the escape but survives.
-- **Final Moments** — Dies from his wounds after the escape. Before dying, he reconciles with Silas, apologizes for his betrayal, and tells Silas: "You're not the Song's weapon, you're its echo, its memory."
+- **Hollow Spire** — Infiltrates the Spire and fights through waves of guards
+- **Escape** — Climbs to the platform, uses Living Flame explosion to reach the Thornrunner
+- **Skyryn Pursuit** — Is stabbed in the back by Malakar's javelin but survives
+- **Tobias's Death** — Stabbed by Malakar; dies in Silas's arms in the Deepwood after the escape
+- **Burial** — His body is taken to Alderfen and buried beside his family (Daran, mother, sister)
+- **Final Words** — Tells Silas: "You're not the Song's weapon, you're its echo, its memory"
