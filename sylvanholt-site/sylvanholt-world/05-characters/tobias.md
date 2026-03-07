@@ -39,3 +39,4 @@ He told himself the lie for years: that Alderfen fell to Noctimancy. But the tru
 6. **Attuning** — Oren attunes Tobias's short sword using the pure Resonant Anvil. The blade gains golden lattice threadwork.
 7. **Red Hollow** — Travels with Liora and Ephraim through the Red Hollow tunnels to approach the Hollow Spire. Battles corrupted creatures and the Hollowborn beast.
 8. **Escape to Deadwood** — Escapes the collapsing tunnel and emerges in the Deadwood, seeing the Hollow Spire on the horizon.
+- **Hollow Spire Infiltration** — Fights through multiple waves of guards inside the Spire. Has a moment of clarity where he listens to the Song and leads the way to rescue Silas.

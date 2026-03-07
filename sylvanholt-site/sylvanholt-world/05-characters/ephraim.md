@@ -43,6 +43,7 @@ Ephraim is Timberdeep's chief of security — a battle-hardened warrior who init
 - **Attuning** — Oren attunes Ephraim's hammer using the pure Resonant Anvil. Old runes etch into the metal; the hammer now sings with golden resonance.
 - **Red Hollow** — Travels through the Red Hollow tunnels to approach the Hollow Spire. Battles corrupted creatures and the Hollowborn beast.
 - **Escape to Deadwood** — Escapes the collapsing tunnel and emerges in the Deadwood, seeing the Hollow Spire on the horizon.
+- **Hollow Spire Infiltration** — Fights through multiple waves of guards inside the Spire, rescuing Silas and Nyra.
 
 ## Abilities
 

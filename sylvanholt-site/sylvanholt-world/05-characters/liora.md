@@ -45,6 +45,7 @@ She saved Silas's life after he collapsed near the Deeprest tunnels with a Bligh
 - **Attuning** — Oren attunes Liora's staff using the pure Resonant Anvil. The root-crystal blazes brighter with intricate patterns.
 - **Red Hollow** — Travels through the Red Hollow tunnels to approach the Hollow Spire. Battles corrupted creatures and the Hollowborn beast. Discovers the ancient laboratory and touches a corrupted root, receiving a vision of the failed experiments.
 - **Escape to Deadwood** — Escapes the collapsing tunnel and emerges in the Deadwood, seeing the Hollow Spire on the horizon.
+- **Hollow Spire Infiltration** — Fights through multiple waves of guards inside the Spire, rescuing Silas and Nyra.
 
 ## Abilities
 

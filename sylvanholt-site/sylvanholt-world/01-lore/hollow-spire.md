@@ -27,6 +27,7 @@ Noctis corrupted the Resonant Anvils to create the Hollow Spire — a tower born
 - Silas is captured and brought here after surrendering at the Hollow Glade
 - Nyra is held prisoner here (captured in Book I)
 - Silas and Nyra reunite in prison
+- Silas is weak
 - Silas begins escape, using Song with harmony (not force) to disrupt barriers
 - Discovers new abilities: resonance sense, invisibility, compassionate healing
 
