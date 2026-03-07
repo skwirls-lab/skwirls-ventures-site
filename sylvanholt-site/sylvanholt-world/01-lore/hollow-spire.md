@@ -26,10 +26,9 @@ Noctis corrupted the Resonant Anvils to create the Hollow Spire — a tower born
 
 - Silas is captured and brought here after surrendering at the Hollow Glade
 - Nyra is held prisoner here (captured in Book I)
-- Tobias, Liora, and Ephraim infiltrate to rescue him
-- They discover the ancient lab with failed experiments
-- The **Hollowborn** creature guards the depths
-- They escape with Silas and the other prisoners
+- Silas and Nyra reunite in prison
+- Silas begins escape, using Song with harmony (not force) to disrupt barriers
+- Discovers new abilities: resonance sense, invisibility, compassionate healing
 
 ## First Appearance
 

@@ -34,7 +34,7 @@ Nyra is one of Brackenhold's best scouts — daring, athletic, and fiercely inde
 
 ### Book II
 
-Nyra is being held in the **Hollow Spire** when Silas is captured. They reunite during his imprisonment and escape together with the other prisoners. She joins the rescue party and travels with them to **Briarwatch**.
+Nyra is being held in the **Hollow Spire** when Silas is captured. They reunite during his imprisonment and escape together with the other prisoners.
 
 > Note: The Character Compendium incorrectly listed Nyra as Silas's sister — this is NOT canon.
 

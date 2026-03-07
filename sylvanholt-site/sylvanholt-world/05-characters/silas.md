@@ -52,6 +52,9 @@ He has always felt different — able to sense the First Song since childhood, f
 3. **Hollow Glade** — Meets Oren, learns the truth about Noctimancy, the Resonant Anvils, and the Crown's sacrifice requirement
 4. **Malakar's Ambush** — Intercepted leaving the Hollow Glade; Malakar offers terms: Silas surrenders or everyone dies
 5. **Sacrifice** — Silas chooses to surrender himself to save his friends
+6. **Captivity** — Imprisoned in the Hollow Spire
+7. **Reunion** — Discovers Nyra is also imprisoned; they plan escape together
+8. **Escape** — Uses Song with HARMONY (not force) to disrupt barriers; discovers new abilities
 
 ## Abilities
 
@@ -74,6 +77,12 @@ The Remembrance verse:
 > *Reveals the Heir by grave unmade."*
 
 Silas's blue flame is the "azure flame" — the sign of the Heir.
+
+#### New Abilities (Book II)
+
+- **Resonance Sense** — Can sense ALL resonance around him: stone, air, guards' heartbeats
+- **Invisibility** — Can turn invisible by bending resonance around himself
+- **Compassionate Healing** — Uses kindness as catalyst instead of force; healing restores rather than drains
 
 ## Relationships
 
