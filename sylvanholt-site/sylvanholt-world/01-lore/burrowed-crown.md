@@ -42,3 +42,7 @@ This means the Heir must **sacrifice themselves** — their heart must be "pierc
 # Significance
 
 The Crown represents not power won, but power **given**. The Stag designed it to respond only to a heart that echoes his own sacrifice — willing to give itself for the world's healing.
+
+## Epilogue
+
+The Crown remains sleeping in its cavern beneath the ancient tree in the Vale of Ancients. It pulses faintly, calling to the only heart that can wake it fully.

@@ -12,26 +12,23 @@ A corrupted creature that inhabits the depths of Red Hollow.
 
 ## Description
 
-The Hollowborn is a multi-limbed creature that hunts through violet mist. It has:
-- A long, sinewy body
-- Too many eyes
-- A lashing tail with a pulsing violet tip like a lure
-- Claws that glow with corrupted energy
+A large serpent-like creature that hunts in the corrupted tunnels of Red Hollow. Multi-limbed with a lashing tail tipped with a pulsing violet lure. The Hollowborn uses mist and manipulates the corrupted Song to disorient prey.
 
-## Behavior
+## Abilities
 
-The Hollowborn does not attack directly - it plays with its prey, hunting them through the mist like a cat with mice. It coordinates with failed experiments and corrupted creatures.
+- **Mist Control** — Creates violet mist that distorts the senses and fragments the Song
+- **Psychic Interference** — The corrupted Song causes painful feedback in those attuned to it
+- **Command** — Can wake and direct the cocooned failed experiments
+- **Hunting** — Plays with prey rather than attacking directly
 
-## Book II
+## Appearances
 
-Liora, Ephraim, and Tobias encounter the Hollowborn deep in the Red Hollow tunnels. The creature hunts them through violet mist, toying with them rather than delivering killing blows.
+### Chapter XII
+First appears, stalking the party through the tunnels, testing them rather than attacking directly.
 
-They wound the Hollowborn but don't kill it. It retreats deeper into the tunnels to wait for them.
+### Chapter XIV
+The Hollowborn fully attacks in the ancient laboratory. It wakes the cocooned failed experiments and coordinates them against the party. The party defeats it by collapsing the tunnel behind them as they escape.
 
 ## Significance
 
-The Hollowborn represents Noctis's corrupted experimentation - turning creatures (and potentially tribes) into weapons, then abandoning them when they break. It is one of the "Unsung" - creatures stripped of their connection to the First Song.
-
-## First Appearance
-
-Book II, Chapter XII
+The Hollowborn represents Noctis's corruption made flesh — a twisted creation left behind when experiments failed.

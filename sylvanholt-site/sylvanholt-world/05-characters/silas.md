@@ -52,6 +52,15 @@ He has always felt different — able to sense the First Song since childhood, f
 3. **Hollow Glade** — Meets Oren, learns the truth about Noctimancy, the Resonant Anvils, and the Crown's sacrifice requirement
 4. **Malakar's Ambush** — Intercepted leaving the Hollow Glade; Malakar offers terms: Silas surrenders or everyone dies
 5. **Sacrifice** — Silas chooses to surrender himself to save his friends
+6. **Captivity** — Taken to the Hollow Spire, imprisoned with other captives. Reunites with Nyra.
+7. **Escape** — Uses his Living Flame to disrupt barriers and Whisperglass nodes, freeing prisoners and fighting through the Spire.
+8. **Rescue** — Liora, Ephraim, and Tobias infiltrate the Spire; they reunite and fight their way to escape.
+9. **Thornrunner Escape** — Rides a Thornrunner to escape the Spire, pursued by Skyryn.
+10. **Tobias's Death** — After escaping, Tobias dies from his wounds. Silas forgives him. Tobias's last words: "You're not the Song's weapon, you're its echo, its memory."
+11. **Vision** — At the moment of Tobias's death, Silas experiences a vision where he sees the Song's resonance and recognizes Tobias as a thread woven tightly with his own.
+12. **Captivity** — Imprisoned in the Hollow Spire
+13. **Reunion** — Discovers Nyra is also imprisoned; they plan escape together
+14. **Escape** — Uses Song with HARMONY (not force) to disrupt barriers; discovers new abilities
 
 ## Abilities
 
@@ -74,6 +83,12 @@ The Remembrance verse:
 > *Reveals the Heir by grave unmade."*
 
 Silas's blue flame is the "azure flame" — the sign of the Heir.
+
+#### New Abilities (Book II)
+
+- **Resonance Sense** — Can sense ALL resonance around him: stone, air, guards' heartbeats
+- **Invisibility** — Can turn invisible by bending resonance around himself
+- **Compassionate Healing** — Uses kindness as catalyst instead of force; healing restores rather than drains
 
 ## Relationships
 

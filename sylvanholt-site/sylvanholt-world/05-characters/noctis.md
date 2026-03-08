@@ -4,43 +4,60 @@ type: character
 status: canon
 novel_canon: true
 tribe: Ratkyn (ancient)
-first_appearance: "Book I, Prologue"
+first_appearance: "Book I, lore mention"
 ---
 
 # Noctis
 
-## Description
+**The Pale Rat King** — Father of Noctimancy and primary antagonist.
 
-Noctis was one of the first Ratkyn born from the Golden Acorns of the First Oak. Unlike his kin, he listened to the Song differently — not with contentment, but with hunger. Not with belonging, but with absence.
+## Appearance
 
-He studied the Song's patterns not as relationship, but as structure. He traced its rhythms, noted its limits, and watched how it answered some while remaining silent to others.
+- Fur pale gray, thin in places, scorched away in others
+- Black-veined circuitry traced beneath skin — not ink but embedded, like vines grown into stone
+- One eye replaced by glassy obsidian orb (Whisperglass core fused to skull)
+- Tattered ears, one partially replaced with living metal that pulses with Spire's rhythm
+- Claws grown from same dark material as the Hollow Spire throne
+- Wears robes of darkroot weave and silkshade
 
-## The Corruption
+## Background
 
-While others felt peace from the Song, Noctis felt dissatisfaction. He wanted to *shape* the world, not tend it. He wanted the Song to *bend*, not flow.
+Noctis is an ancient Ratkyn — possibly the oldest living being in Sylvanholt. He was once a master of the First Song but sought to claim the Burrowed Crown for himself.
 
-In secret, he began experimenting — pressing harder where the Song resisted, forcing it. He learned the Song could be twisted without breaking. Its resonance could be bent into new forms, sharper and more obedient.
+When the Song repelled him (with pity, not wrath), he shattered the Sanctuary of Veyhollow in what became known as the **Great Root Severing** — the first and worst corruption of the Song.
 
-Thus was **Noctimancy** born.
+He has reshaped himself through prolonged use of Noctimancy — stretched by time and twisted by purpose.
 
-## The Hollow Spire
+## Story Arc
 
-Noctis raised a tower where the land had once been green. Ancient roots were torn and twisted into its foundation. Relics were fused into its walls, their resonance inverted and strained.
+### Book I (mentioned)
 
-The **Hollow Spire** pierces the sky like a wound that will not close. Around it, the land sickened — the Deadwood was born.
+- Referenced as the corrupted master of the First Song
+- Malakar serves as his primary general
 
-## The Great Root Severing
+### Book II
 
-To weaken the Song everywhere, Noctis struck at the **Great Root** — the deepest rootline of the First Oak. This act wounded the Song across all of Sylvanholt, weakening Ardenfire and fracturing the unity of the tribes.
+- Appears in throne room scenes
+- Receives Malakar's reports on sieges
+- Reveals backstory: followed Song to the Vale where Crown is hidden, couldn't enter (Song repelled him with pity)
+- Performs the Great Root Severing at Veyhollow in retaliation
+- Plans: "If I cannot wear the Crown... neither shall he"
+- Dispatches forces when Silas escapes
 
-Even Noctis staggered — for in wounding the Song, he wounded himself. His power diminished, and he withdrew to recover.
+## Abilities
 
-## Current Status
+- Father of Noctimancy — can twist and corrupt resonance
+- Connected to Hollow Spire itself — it responds to his movement
+- Uses Whisperglass directly fused to his skull
+- Commands shadows and corrupted creatures
+- Immortal/long-lived through Noctimantic preservation
 
-Noctis remains alive, though aged beyond natural lifespan due to Noctimancy's unnatural healing. He rules from the Hollow Spire, gathering strength, watching, waiting.
+## Significance
 
-He wants the **Burrowed Crown** — and he wants the Heir.
+Noctis represents the corruption of the Song — twisted will over harmony. He doesn't seek to destroy the Song but to control it. His philosophy: "It created harmony. I forged will."
 
-## The Prophecy
+## Quotes
 
-He knows the prophecy of the Heir exists but dismisses it as poetry — or fears its truth.
+> "If I cannot wear the Crown... neither shall he."
+
+> "Let him break. Let him beg. Let his song die not in battle — but in silence. That is how you kill the myth."

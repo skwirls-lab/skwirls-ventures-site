@@ -35,6 +35,10 @@ These items are created using ancient relics known as **Resonant Anvils**.
 
 The final dark chapter came when Noctis completed his work — the night when the Song all but vanished entirely. Known as **The Night of Hollow Flames**, this silence was so total that even the roots trembled. Fires fell on old strongholds.
 
+## The Great Root Severing
+
+When Noctis followed the Song to the Vale where the Crown was hidden, the Song repelled him — not with wrath, but with pity. In retaliation, he shattered the Sanctuary of **Veyhollow**, severing its rootline. This became known as the **Great Root Severing** — the first and worst act of corruption.
+
 ## Fighting Noctimancy
 
 To fight Noctimancy, one must understand its roots. This is why Oren was cast out — his study of Noctimancy's origins was considered dangerous, but ultimately necessary.
