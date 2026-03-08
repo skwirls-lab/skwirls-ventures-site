@@ -42,30 +42,6 @@ body::before {
   opacity: 0.35;
 }
 
-@keyframes resonance-drift {
-  0% { transform: translate3d(0, 0, 0) rotate(0.15deg) scale(1); opacity: 0.10; }
-  50% { transform: translate3d(-12px, 10px, 0) rotate(-0.2deg) scale(1.02); opacity: 0.16; }
-  100% { transform: translate3d(0, 0, 0) rotate(0.15deg) scale(1); opacity: 0.10; }
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: -40px;
-  pointer-events: none;
-  background-image:
-    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20200'%3E%3Cfilter%20id='f'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.015'%20numOctaves='3'%20seed='2'%20result='n'/%3E%3CfeColorMatrix%20in='n'%20type='matrix'%20values='1%200%200%200%200%200%201%200%200%200%200%200%201%200%200%200%200%200%207%20-3.3'%20result='t'/%3E%3CfeComposite%20in='SourceGraphic'%20in2='t'%20operator='in'/%3E%3C/filter%3E%3Crect%20width='200'%20height='200'%20fill='rgb(63,169,245)'%20filter='url(%23f)'%20opacity='.85'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20200'%3E%3Cfilter%20id='f'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.015'%20numOctaves='3'%20seed='2'%20result='n'/%3E%3CfeColorMatrix%20in='n'%20type='matrix'%20values='1%200%200%200%200%200%201%200%200%200%200%200%201%200%200%200%200%200%207%20-3.3'%20result='t'/%3E%3CfeComposite%20in='SourceGraphic'%20in2='t'%20operator='in'/%3E%3C/filter%3E%3Crect%20width='200'%20height='200'%20fill='rgb(63,169,245)'%20filter='url(%23f)'%20opacity='.85'/%3E%3C/svg%3E"),
-    radial-gradient(900px 650px at 18% 78%, rgba(63, 169, 245, 0.14), transparent 62%),
-    radial-gradient(750px 550px at 88% 22%, rgba(63, 169, 245, 0.10), transparent 64%);
-  background-size: 760px 760px, 1120px 1120px, auto, auto;
-  background-position: 0 0, 260px 180px, 0 0, 0 0;
-  background-repeat: repeat, repeat, no-repeat, no-repeat;
-  filter: blur(0.55px);
-  mix-blend-mode: screen;
-  opacity: 0.13;
-  animation: resonance-drift 16s ease-in-out infinite;
-}
 
 /* “Codex” section card */
 .codex {
@@ -79,11 +55,11 @@ body::after {
 }
 
 .codex:hover {
-  border-color: rgba(63, 169, 245, 0.35);
+  border-color: rgba(63, 169, 245, 0.55);
   box-shadow:
-    0 0 0 1px rgba(63, 169, 245, 0.18),
+    0 0 0 1px rgba(63, 169, 245, 0.35),
     0 10px 50px rgba(0, 0, 0, 0.30),
-    0 0 22px rgba(63, 169, 245, 0.16);
+    0 0 32px rgba(63, 169, 245, 0.40);
 }
 
 .codex::before {
@@ -135,9 +111,9 @@ body::after {
 
 .root-cta:hover {
   box-shadow:
-    0 0 0 1px rgba(212, 167, 60, 0.35),
+    0 0 0 1px rgba(212, 167, 60, 0.45),
     0 10px 50px rgba(0, 0, 0, 0.35),
-    0 0 22px rgba(63, 169, 245, 0.18);
+    0 0 28px rgba(63, 169, 245, 0.35);
 }
 
 .archives-prose {
