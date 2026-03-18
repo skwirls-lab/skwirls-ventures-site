@@ -2,9 +2,9 @@
 import Button from "../../components/Button";
 
 export const metadata = {
-  title: "Tech — Skwirls Ventures",
+  title: "Skwirls Ventures - Business & Technology",
   description:
-    "Practical AI workflows and technical marketing that help people find you.",
+    "Skwirls Ventures LLC is focused on digital growth, business automation, and technology strategy.",
 };
 
 export default function TechPage() {
@@ -12,12 +12,12 @@ export default function TechPage() {
     <div className="space-y-12">
       {/* Header */}
       <header className="space-y-3">
-        <div className="kicker">Tech</div>
-        <h1 className="h1 font-[var(--font-playfair)]">The Technical Side</h1>
+        <div className="kicker">Skwirls Ventures LLC</div>
+        <h1 className="h1 font-[var(--font-playfair)]">Digital Growth & Automation</h1>
         <p className="lead text-neutral-300">
-          Technology shouldn’t feel out of reach. I help creators, entrepreneurs,
-          and teams use it with purpose — from practical AI to modern marketing that
-          turns attention into outcomes.
+          Most small business owners didn’t start their business to manage marketing, admin, and tech. 
+          They started it to do the work they care about and to make a living doing it. 
+          We help you get found online, bring in new customers, and handle the behind-the-scenes work so you can focus on what you do best. 
         </p>
       </header>
 
@@ -25,21 +25,18 @@ export default function TechPage() {
       <section className="section">
         <div className="section-pad grid md:grid-cols-2 gap-8 items-center">
           <div>
-            <h2 className="h2">AI Strategy & Everyday Workflows</h2>
+            <h2 className="h2">Get Found Online</h2>
             <p className="text-neutral-300 mt-3">
-              I don’t build AI — I <em>use</em> it every day to write better, plan
-              smarter, and automate the boring stuff. I teach teams and individuals
-              how to do the same: practical prompt craft, context strategies, and
-              workflow design that actually sticks.
+              If customers can’t find you, they can’t hire you. Showing up online isn’t just having a website or a Google listing anymore.
+              Search today depends on how your business is structured, written, and connected — from keywords and site performance to reviews, 
+              backlinks, and even how AI tools like ChatGPT and Google interpret your content. I help you show up where it matters so your 
+              business gets seen first.
             </p>
             <ul className="list-disc pl-5 mt-3 text-neutral-300 space-y-2">
-              <li>Tailored AI use cases mapped to your real workflows</li>
-              <li>Prompt engineering &amp; ethics training for teams</li>
-              <li>AI for writing, brainstorming, and research</li>
-              <li>
-                “Vibe coding”: using AI to help you shape your own tools (no heavy
-                code required)
-              </li>
+              <li>Google Business Profile optimization & management</li>
+              <li>Local Search Engine Optimization (SEO)</li>
+              <li>Answer Engine Optimization (SEO) (AI Optimization)</li>
+              <li>Search visibility & repuatation audits</li>
             </ul>
             <div className="mt-5 flex flex-wrap gap-3">
               <Button

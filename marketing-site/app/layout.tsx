@@ -8,7 +8,7 @@ const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfa
 
 export const metadata: Metadata = {
   title: "Skwirls Ventures — John Crowley",
-  description: "Where creativity meets technology.",
+  description: "John “Skwirls” Crowley is a technology consultant and content creator helping businesses grow online while building creative projects, streams, and digital experiences.",
   icons: { icon: "/icon.png", apple: "/apple-touch-icon.png" },
 };
 
@@ -20,15 +20,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="max-w-6xl mx-auto px-6 py-10">{children}</main>
         <footer className="px-6 py-12 border-t border-barkSurface/80 mt-16">
           <div className="max-w-6xl mx-auto text-sm text-neutral-400">
-            © {new Date().getFullYear()} Skwirls Ventures, LLC • Built with Context Engineering
-          </div>
-          <div className="mt-4 flex items-center gap-4 text-neutral-400">
-            <span className="text-xs uppercase tracking-wide">Join the community</span>
-            <a href="https://discord.gg/your-invite" className="nav-link" aria-label="Discord">Discord</a>
-            <a href="https://youtube.com/@yourchannel" className="nav-link" aria-label="YouTube">YouTube</a>
-            <a href="https://twitch.tv/yourchannel" className="nav-link" aria-label="Twitch">Twitch</a>
-            <a href="https://instagram.com/yourhandle" className="nav-link" aria-label="Instagram">Instagram</a>
+            <span className="text-xs uppercase tracking-wide">Join the community
+            <a href="https://discord.gg/your-invite" className="nav-link" aria-label="Discord"> Discord </a> 
+            <a href="https://youtube.com/@yourchannel" className="nav-link" aria-label="YouTube">YouTube </a> 
+            <a href="https://twitch.tv/yourchannel" className="nav-link" aria-label="Twitch">Twitch </a> 
+            <a href="https://instagram.com/yourhandle" className="nav-link" aria-label="Instagram">Instagram</a></span>
             {/* Swap text with SVG icons later if you want; the classes will glow nicely already */}
+          </div>
+          <div className="max-w-6xl mx-auto text-sm text-neutral-400">
+            © {new Date().getFullYear()} Skwirls Ventures, LLC • Architected with Context Engineering, fine-tuned with love
           </div>
         </footer>
       </body>

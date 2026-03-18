@@ -48,7 +48,7 @@ export default function NavBar() {
           aria-label="Skwirls Ventures home"
         >
           <Image
-            src="/brand/skwirls-logo-white.png"
+            src="/brand/Skwirls_general_logo_white--large.png"
             alt="Skwirls Ventures"
             width={160}
             height={40}
