@@ -19,7 +19,7 @@ export default function Button({
   className,
 }: Props) {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-md font-medium px-4 py-2 transition-shadow duration-300 ease-out";
+    "inline-flex items-center justify-center gap-2 rounded-md font-medium px-4 py-2 transition-all duration-300 ease-out hover:scale-105 active:scale-95";
 
   // Simple, single-element variants
   const simpleStyles: Record<Exclude<Variant, "dual">, string> = {

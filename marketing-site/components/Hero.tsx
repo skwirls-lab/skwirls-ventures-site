@@ -5,17 +5,17 @@ import Image from "next/image";
 export default function Hero() {
   return (
     <section className="py-20 md:py-28">
-      <div className="kicker text-center">Skwirls</div>
+      <div className="kicker text-center animate-fade-in">Skwirls</div>
       <div className="text-center space-y-6">
-        <h1 className="h1 font-[var(--font-playfair)]">
+        <h1 className="h1 font-[var(--font-playfair)] animate-fade-in" style={{ animationDelay: '0.1s' }}>
           <span className="text-mist">Stay rooted.</span> <span className="text-ember">Keep climbing.</span>
         </h1>
-        <p className="lead mx-auto">
+        <p className="lead mx-auto animate-fade-in" style={{ animationDelay: '0.2s' }}>
           I’m John “Skwirls” Crowley, a technology consultant and content creator. <br />
           I believe in staying rooted in who we are while continuing to grow in every direction.<br />
           And I pride myself on helping others do the same.
         </p>
-        <div className="flex items-center justify-center gap-12 pt-8">
+        <div className="flex items-center justify-center gap-12 pt-8 animate-fade-in" style={{ animationDelay: '0.3s' }}>
           {/* Business & Tech Section */}
           <div className="flex flex-col items-center gap-4 group">
             <Link href="/tech" className="flex items-center justify-center h-20 transition-transform duration-300 ease-out group-hover:scale-105">
