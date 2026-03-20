@@ -29,7 +29,7 @@ export default function ConsultPage() {
     setSubmitStatus("idle");
 
     try {
-      const response = await fetch("https://skwirls.zo.space/api/consult", {
+      const response = await fetch("/api/consult", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

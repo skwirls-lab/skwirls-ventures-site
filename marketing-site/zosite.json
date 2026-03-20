@@ -1,6 +1,6 @@
 {
   "name": "skwirls-marketing",
-  "local_port": 3000,
+  "local_port": 3001,
   "entrypoint": "npm run dev",
   "publish": {
     "label": "skwirls-marketing",
