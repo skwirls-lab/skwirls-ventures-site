@@ -1,0 +1,93 @@
+---
+title: "Example Blog Post: Building at the Intersection"
+date: "2026-03-19"
+excerpt: "This is an example blog post showing how to write content that bridges technology and creativity. Use this as a template for your own posts."
+author: "John 'Skwirls' Crowley"
+tags: ["example", "getting-started", "both"]
+category: "both"
+readingTime: "5 min read"
+---
+
+# Welcome to Your Blog
+
+This is an example blog post to demonstrate the MDX format and styling. You can delete this file and create your own posts following this structure.
+
+## Frontmatter Fields
+
+At the top of each `.mdx` file, include frontmatter with these fields:
+
+- **title**: The post title (required)
+- **date**: Publication date in YYYY-MM-DD format (required)
+- **excerpt**: A brief summary for the blog listing page (required)
+- **author**: Your name (optional)
+- **tags**: Array of tags (optional)
+- **category**: Either "tech", "creative", or "both" - determines the accent color (optional, defaults to "both")
+- **readingTime**: Estimated reading time (optional)
+
+## Category Colors
+
+The `category` field determines the accent color:
+
+- **tech**: Teal accent (for technology-focused posts)
+- **creative**: Ember/gold accent (for creative-focused posts)  
+- **both**: Dual gradient (for posts that bridge both worlds)
+
+## Writing Content
+
+You can use standard Markdown syntax:
+
+### Text Formatting
+
+Use **bold text** for emphasis, *italic text* for subtle emphasis, and `inline code` for technical terms.
+
+### Lists
+
+Unordered lists:
+- First item
+- Second item
+- Third item
+
+Ordered lists:
+1. First step
+2. Second step
+3. Third step
+
+### Links
+
+[Link to the tech page](/tech) or [external links](https://example.com).
+
+### Blockquotes
+
+> Stay rooted in who you are. Keep climbing into what you're becoming.
+
+### Code Blocks
+
+```javascript
+const example = "You can include code blocks";
+console.log(example);
+```
+
+## Images
+
+You can include images from the `/public/images` folder:
+
+```markdown
+![Alt text](/images/your-image.png)
+```
+
+## Next Steps
+
+1. Delete this example file
+2. Create your first real blog post in `content/blog/your-post-name.mdx`
+3. Follow the frontmatter format shown above
+4. Write your content using Markdown
+5. Your post will automatically appear on the blog page!
+
+The blog system will automatically:
+- Sort posts by date (newest first)
+- Generate preview cards with excerpts
+- Apply the correct color scheme based on category
+- Create individual post pages with proper styling
+- Add smooth animations and hover effects
+
+Happy writing! 🚀

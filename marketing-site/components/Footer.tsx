@@ -22,11 +22,12 @@ export default function Footer() {
         </div>
       )}
       <div className="max-w-6xl mx-auto text-sm text-neutral-400">
-        <span className="text-xs uppercase tracking-wide">Join the community
-        <a href="https://discord.gg/your-invite" className="nav-link" aria-label="Discord"> Discord </a> 
-        <a href="https://youtube.com/@yourchannel" className="nav-link" aria-label="YouTube">YouTube </a> 
-        <a href="https://twitch.tv/yourchannel" className="nav-link" aria-label="Twitch">Twitch </a> 
-        <a href="https://instagram.com/yourhandle" className="nav-link" aria-label="Instagram">Instagram</a></span>
+        <span className="text-xs uppercase tracking-wide">Join the community - |
+        <a href="https://discord.gg/invite/dRQpBjWZ3W" className="nav-link" aria-label="Discord"> Discord </a>| 
+        <a href="https://youtube.com/@theburrowYT" className="nav-link" aria-label="YouTube"> The Burrow YouTube </a>| 
+        <a href="https://youtube.com/@skwirls" className="nav-link" aria-label="YouTube"> Skwirls YouTube </a>| 
+        <a href="https://twitch.tv/skwirls_" className="nav-link" aria-label="Twitch"> Twitch </a>| 
+        <a href="https://instagram.com/skwirls" className="nav-link" aria-label="Instagram"> Instagram </a></span>|
       </div>
       <div className="max-w-6xl mx-auto text-sm text-neutral-400">
         © {new Date().getFullYear()} Skwirls Ventures, LLC • Architected with Context Engineering, fine-tuned with love

@@ -1,0 +1,150 @@
+---
+title: "Building Skwirls.com: From Idea to Live Site with AI"
+date: "2026-03-20"
+slug: "building-skwirls-site-with-ai"
+excerpt: "A behind-the-scenes look at how I built my website using AI tools like Windsurf, ChatGPT, and Zo Computer."
+tags: ["AI", "Web Development", "Behind the Scenes", "Skwirls Ventures"]
+published: true
+---
+
+# Building Skwirls.com: From Idea to Live Site with AI
+
+Welcome to the very first blog post on Skwirls.com.
+
+I’ve been wanting to start writing more consistently for a while now. Between work, family, and building Skwirls Ventures, it always felt like something I would “get to eventually.” But after finally launching the site again in its current form, it felt like the right time to start documenting the journey.
+
+This post is a behind-the-scenes look at how I built the current version of the site using AI tools, modern workflows, and a bit of trial and error.
+
+But this site didn’t start here.
+
+---
+
+## The Evolution of Skwirls.com
+
+I’ve actually owned this domain for a long time.
+
+Long before Skwirls Ventures existed, this site was tied to a completely different chapter of my life.
+
+Music was the starting point. I began playing guitar in my early teens, and before long I was leading bands at church and playing in a small band during high school. After college, that grew into doing solo gigs around the tri-state area, writing and performing original music, and even releasing an album and a handful of songs online. I even wrote and performed a song for my wife at our wedding.
+
+From there, things shifted.
+
+The site evolved into a gaming and streaming hub when I started creating content on YouTube. Later, it became more of a hybrid between a Linktree-style hub and a merch site. At one point, it even included a membership area tied to my content.
+
+Eventually, the site went offline for a couple of years while I figured out what direction I wanted to take next.
+
+This current version is the result of that reset.
+
+Skwirls Ventures came later, but the name carried over from everything that came before it. That’s what made it possible to bring the domain back to life in a way that supports both the business and the broader creative side of what I do.
+
+So while this is a “new” site in many ways, it’s also built on years of iteration.
+
+---
+
+## The Stack I Ended Up Using
+
+This build ended up being a mix of tools that each handled a specific role really well.
+
+Here’s the high-level breakdown:
+
+- **Windsurf** → used for generating and iterating on the codebase
+- **ChatGPT** → used for planning, architecture, and content
+- **Zo Computer** → hosting, automation, and backend logic
+- **GitHub** → version control and deployment workflow
+- **Resend API** → handling form submissions quickly and reliably
+
+Each of these solved a specific problem in the build process.
+
+---
+
+## Using AI to Build the Site
+
+AI played a major role in this build, but probably not in the way people might expect.
+
+It wasn’t about pressing a button and getting a finished website. It was more of an iterative workflow where each tool handled a different part of the process.
+
+The flow looked something like this:
+
+1. Define what I want using ChatGPT, including site structure, messaging, and content from text to images
+2. Use Windsurf to generate the site from initial scaffolding through most of the UI and overall structure
+3. Iterate on changes using both ChatGPT and Windsurf with local testing
+4. Push updates to GitHub
+5. Let Zo Computer automatically pull the repo and restart the site services
+
+Instead of writing everything from scratch, I focused on guiding the direction, refining outputs, and connecting all the pieces together.
+
+It ends up feeling less like traditional development and more like directing a build.
+
+---
+
+## Hosting and Automation with Zo Computer
+
+Zo Computer ended up being a really interesting piece of this puzzle.
+
+I’m using it for:
+- hosting the site
+- managing deployments
+- creating backend logic
+- building API endpoints
+
+One example is the contact form on this site.
+
+Originally, I tried using a Zo-generated API endpoint for handling submissions. The issue was that it spins up an AI agent for each request, which added about 30 seconds of delay. That caused Cloudflare timeouts when trying to send full HTML emails.
+
+So I pivoted.
+
+Instead, I used the Resend API for email delivery, which made submissions nearly instant. Zo still plays a role in the overall system, but Resend handles the time-sensitive piece.
+
+That kind of flexibility is one of the biggest advantages of this setup.
+
+---
+
+## The Deployment Workflow
+
+The workflow ended up being clean and repeatable:
+
+- Make updates locally using AI-assisted tools
+- Commit and push to GitHub
+- Let Zo Computer automatically pull the latest changes and redeploy the site through its built-in automation
+
+Simple, but effective.
+
+Because everything is version-controlled and automated, I can experiment freely without worrying about breaking things permanently.
+
+---
+
+## What This Unlocks Going Forward
+
+Now that the foundation is in place, I can start building on top of it.
+
+That includes things like:
+
+- regular blog posts like this one
+- case studies and client work breakdowns
+- AI workflow tutorials
+- digital presence tips for small businesses
+
+But not just that.
+
+This site is also where I’ll be sharing the other side of what I’m building and experimenting with, including:
+
+- projects I’m working on with my sons, like Sylvanholt and game-related builds
+- content creation ideas, including podcasting and streaming
+- ways I’m using AI and automation in everyday life, not just business
+- systems I’m building to make things faster, easier, or just more fun
+
+And eventually:
+
+A members-only area where I’ll share deeper insights, behind-the-scenes builds, and more detailed breakdowns of everything I’m working on.
+
+---
+
+## Final Thoughts
+
+So anyway -- if there’s one thing that’s been consistent through all of it, it’s this:
+
+Skwirls.com has never really been about just one thing.
+
+It’s always been a reflection of whatever I’m building, learning, or creating in that season.
+
+This version just happens to be the most intentional one yet.
