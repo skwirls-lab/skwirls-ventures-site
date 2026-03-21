@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { compileMDX } from "next-mdx-remote/rsc";
 import Image from "next/image";
 
 // Custom MDX components with dual-color theme styling
@@ -19,7 +19,7 @@ const components = {
   ),
   h3: (props: any) => <h3 className="text-xl md:text-2xl font-[var(--font-playfair)] mt-8 mb-3 text-neutral-100" {...props} />,
   h4: (props: any) => <h4 className="text-lg md:text-xl font-semibold mt-6 mb-2 text-neutral-100" {...props} />,
-  p: (props: any) => <p className="text-neutral-300 leading-relaxed my-4" {...props} />,
+  p: (props: any) => <div className="text-neutral-300 leading-relaxed my-4" {...props} />,
   a: (props: any) => <a className="text-mist no-underline hover:text-mistDeep transition-colors" {...props} />,
   strong: (props: any) => <strong className="text-neutral-100 font-semibold" {...props} />,
   em: (props: any) => <em className="text-neutral-300 italic" {...props} />,
@@ -58,7 +58,14 @@ async function getAboutContent() {
   const filePath = path.join(process.cwd(), "content", "about-bio.mdx");
   const fileContents = fs.readFileSync(filePath, "utf8");
   const { content } = matter(fileContents);
-  return content;
+  
+  const { content: compiledContent } = await compileMDX({
+    source: content,
+    components,
+    options: { parseFrontmatter: false }
+  });
+  
+  return compiledContent;
 }
 
 export default async function About() {
@@ -88,7 +95,7 @@ export default async function About() {
           }}
         />
         <div className="section-pad max-w-none prose-style">
-          <MDXRemote source={content} components={components} />
+          {content}
         </div>
       </article>
     </div>
