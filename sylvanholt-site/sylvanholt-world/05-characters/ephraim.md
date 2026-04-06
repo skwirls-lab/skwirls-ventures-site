@@ -4,12 +4,18 @@ type: character
 status: canon
 novel_canon: true
 tribe: Bavar
+council: High Table
+role_primary: Security Chief
 first_appearance: "Book I, Chapter VIII"
 ---
 
 # Ephraim
 
 A Bavar warrior and the chief defender of Timberdeep.
+
+## Role
+
+**Security Chief** — Ephraim serves as Timberdeep's chief of security and is a member of the **High Table**, the city's ruling Council.
 
 ## Appearance
 
