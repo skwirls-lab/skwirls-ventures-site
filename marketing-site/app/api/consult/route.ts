@@ -1,13 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-
-interface ConsultForm {
-  name: string;
-  email: string;
-  businessName?: string;
-  phone?: string;
-  service: string;
-  message: string;
-}
+import {
+  escapeHtml,
+  MAX_CONSULT_BODY_BYTES,
+  safeEmailSubject,
+  validateConsultForm,
+  type ConsultForm,
+} from "../../../lib/consult-validation";
 
 const serviceLabels: Record<string, string> = {
   reach: "REACH - Get Found Online",
@@ -17,17 +15,26 @@ const serviceLabels: Record<string, string> = {
   other: "Other / Not Sure Yet",
 };
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type",
-};
+function getSameOriginHeaders(request: NextRequest): Record<string, string> | null {
+  const origin = request.headers.get("origin");
+  if (!origin) return {};
 
-const BASE_URL = "https://skwirls-marketing-skwirls.zocomputer.io";
+  try {
+    const originUrl = new URL(origin);
+    if (originUrl.host !== request.nextUrl.host || originUrl.protocol !== request.nextUrl.protocol) {
+      return null;
+    }
+    return { "Access-Control-Allow-Origin": origin };
+  } catch {
+    return null;
+  }
+}
+
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.skwirls.com";
 
 // HTML Email Template for Lead Notification (to you)
 const getLeadNotificationEmail = (data: ConsultForm) => {
-  const serviceLabel = serviceLabels[data.service] || data.service;
+  const serviceLabel = escapeHtml(serviceLabels[data.service] || data.service);
   const timestamp = new Date().toLocaleString("en-US", {
     timeZone: "America/New_York",
     weekday: "short",
@@ -57,10 +64,10 @@ const getLeadNotificationEmail = (data: ConsultForm) => {
         </tr>
         <tr>
           <td style="padding-top:18px; font-size:14px; color:#d7dbdd; line-height:24px;">
-            <strong style="color:#ffffff;">Name:</strong> ${data.name}<br/>
-            <strong style="color:#ffffff;">Email:</strong> ${data.email}<br/>
-            <strong style="color:#ffffff;">Phone:</strong> ${data.phone || "Not provided"}<br/>
-            <strong style="color:#ffffff;">Business:</strong> ${data.businessName || "Not provided"}<br/>
+            <strong style="color:#ffffff;">Name:</strong> ${escapeHtml(data.name)}<br/>
+            <strong style="color:#ffffff;">Email:</strong> ${escapeHtml(data.email)}<br/>
+            <strong style="color:#ffffff;">Phone:</strong> ${escapeHtml(data.phone || "Not provided")}<br/>
+            <strong style="color:#ffffff;">Business:</strong> ${escapeHtml(data.businessName || "Not provided")}<br/>
             <strong style="color:#ffffff;">Service:</strong> ${serviceLabel}<br/>
             <strong style="color:#ffffff;">Time:</strong> ${timestamp}
           </td>
@@ -68,7 +75,7 @@ const getLeadNotificationEmail = (data: ConsultForm) => {
         <tr>
           <td style="padding-top:18px;">
             <div style="background:#0f1315; border:1px solid #1f2a2d; border-radius:10px; padding:16px; font-size:14px; color:#d7dbdd; line-height:22px;">
-              ${data.message.replace(/\n/g, "<br/>")}
+              ${escapeHtml(data.message).replace(/\n/g, "<br/>")}
             </div>
           </td>
         </tr>
@@ -194,7 +201,7 @@ const getLeadNotificationEmail = (data: ConsultForm) => {
 
 // HTML Email Template for Confirmation (to submitter)
 const getConfirmationEmail = (data: ConsultForm) => {
-  const serviceLabel = serviceLabels[data.service] || data.service;
+  const serviceLabel = escapeHtml(serviceLabels[data.service] || data.service);
 
   return `<!DOCTYPE html>
 <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#0b0d0e; font-family:Arial, Helvetica, sans-serif; padding:30px 0;">
@@ -208,7 +215,7 @@ const getConfirmationEmail = (data: ConsultForm) => {
         </tr>
         <tr>
           <td style="font-size:15px; color:#d7dbdd; line-height:24px; padding-bottom:14px;">
-            Hey ${data.name},<br/><br/>
+            Hey ${escapeHtml(data.name)},<br/><br/>
             Thanks for reaching out — I've received your request and I'll personally review it shortly.
           </td>
         </tr>
@@ -360,9 +367,12 @@ const getConfirmationEmail = (data: ConsultForm) => {
 
 // Send email via Resend
 async function sendEmail(to: string, subject: string, htmlBody: string, replyTo?: string) {
-  const apiKey = "re_62bSnmKw_MnrSgLSDY7jHeLNobcfkHfoP";
-  
-  const payload: any = {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    throw new Error("RESEND_API_KEY is not configured");
+  }
+
+  const payload: Record<string, unknown> = {
     from: "john@skwirls.com",
     to,
     subject,
@@ -390,30 +400,78 @@ async function sendEmail(to: string, subject: string, htmlBody: string, replyTo?
   return await response.json();
 }
 
-export async function OPTIONS() {
+export async function OPTIONS(request: NextRequest) {
+  const headers = getSameOriginHeaders(request);
+  if (!headers) return new NextResponse(null, { status: 403 });
   return new NextResponse(null, {
     status: 204,
-    headers: corsHeaders,
+    headers: { ...headers, "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" },
   });
 }
 
 export async function POST(request: NextRequest) {
+  const responseHeaders = getSameOriginHeaders(request);
+  if (!responseHeaders) {
+    return NextResponse.json({ error: "Origin not allowed." }, { status: 403 });
+  }
   try {
-    const data: ConsultForm = await request.json();
-
-    // Validate required fields
-    if (!data.name || !data.email || !data.service || !data.message) {
+    const contentLength = Number(request.headers.get("content-length") || 0);
+    if (contentLength > MAX_CONSULT_BODY_BYTES) {
       return NextResponse.json(
-        { error: "Missing required fields" },
-        { status: 400, headers: corsHeaders }
+        { error: "Request is too large." },
+        { status: 413, headers: responseHeaders }
       );
     }
+
+    const rawBody = await request.text();
+    if (Buffer.byteLength(rawBody, "utf8") > MAX_CONSULT_BODY_BYTES) {
+      return NextResponse.json(
+        { error: "Request is too large." },
+        { status: 413, headers: responseHeaders }
+      );
+    }
+
+    let parsedBody: unknown;
+    try {
+      parsedBody = JSON.parse(rawBody);
+    } catch {
+      return NextResponse.json(
+        { error: "Request body must be valid JSON." },
+        { status: 400, headers: responseHeaders }
+      );
+    }
+
+    const validation = validateConsultForm(parsedBody);
+    if (!validation.ok) {
+      return NextResponse.json(
+        { error: validation.error },
+        { status: 400, headers: responseHeaders }
+      );
+    }
+    const data: ConsultForm = validation.data;
+
+    const subjectName = safeEmailSubject(data.name);
+    if (!subjectName) {
+      return NextResponse.json(
+        { error: "Please provide a valid name." },
+        { status: 400, headers: responseHeaders }
+      );
+    }
+
+    if (!process.env.RESEND_API_KEY) {
+      console.error("Consultation form unavailable: RESEND_API_KEY is not configured.");
+      return NextResponse.json(
+        { error: "The contact form is temporarily unavailable. Please try again later." },
+        { status: 503, headers: responseHeaders }
+      );
+    }
+
 
     // Send both emails in parallel
     await Promise.all([
       sendEmail(
         "john@skwirls.com",
-        `🚨 New Consultation Request - ${data.name}`,
+        `🚨 New Consultation Request - ${subjectName}`,
         getLeadNotificationEmail(data),
         data.email
       ),
@@ -426,13 +484,13 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(
       { success: true, message: "Thank you! Your message has been sent." },
-      { headers: corsHeaders }
+      { headers: responseHeaders }
     );
   } catch (error) {
     console.error("Consultation form error:", error);
     return NextResponse.json(
       { error: "Failed to send message. Please try again later." },
-      { status: 500, headers: corsHeaders }
+      { status: 500, headers: responseHeaders }
     );
   }
 }
