@@ -15,13 +15,32 @@ const serviceLabels: Record<string, string> = {
   other: "Other / Not Sure Yet",
 };
 
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.skwirls.com";
+
+// Behind a proxy (e.g. Firebase App Hosting / Cloud Run) the server may see an
+// internal host and plain http, so compare the Origin's host against the
+// forwarded host, the Host header, and the configured public site host.
+function getAllowedHosts(request: NextRequest): Set<string> {
+  const hosts = new Set<string>([request.nextUrl.host]);
+  const forwardedHost = request.headers.get("x-forwarded-host");
+  if (forwardedHost) hosts.add(forwardedHost.split(",")[0].trim());
+  const hostHeader = request.headers.get("host");
+  if (hostHeader) hosts.add(hostHeader);
+  try {
+    hosts.add(new URL(BASE_URL).host);
+  } catch {
+    // ignore invalid NEXT_PUBLIC_SITE_URL
+  }
+  return hosts;
+}
+
 function getSameOriginHeaders(request: NextRequest): Record<string, string> | null {
   const origin = request.headers.get("origin");
   if (!origin) return {};
 
   try {
     const originUrl = new URL(origin);
-    if (originUrl.host !== request.nextUrl.host || originUrl.protocol !== request.nextUrl.protocol) {
+    if (!getAllowedHosts(request).has(originUrl.host)) {
       return null;
     }
     return { "Access-Control-Allow-Origin": origin };
@@ -29,8 +48,6 @@ function getSameOriginHeaders(request: NextRequest): Record<string, string> | nu
     return null;
   }
 }
-
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.skwirls.com";
 
 // HTML Email Template for Lead Notification (to you)
 const getLeadNotificationEmail = (data: ConsultForm) => {

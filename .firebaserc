@@ -5,12 +5,6 @@
   "targets": {
     "skwirls-ventures": {
       "hosting": {
-        "marketing": [
-          "skwirls-ventures"
-        ],
-        "app": [
-          "skwirls-app"
-        ],
         "sylvanholt": [
           "sylvanholt"
         ]

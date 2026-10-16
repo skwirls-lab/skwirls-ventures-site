@@ -16,3 +16,4 @@ firebase-debug.log
 Thumbs.db
 .vscode
 .idea
+.firebase/
