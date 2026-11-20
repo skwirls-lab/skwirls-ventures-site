@@ -47,5 +47,7 @@ jobs:
           credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SKWIRLS_VENTURES_LLC_WEBSITE }}
 
       # The predeploy hooks in firebase.json build the site and the functions.
+      # --force lets the CLI set the Artifact Registry cleanup policy for
+      # function images without an interactive prompt.
       - name: Deploy to Firebase
-        run: npx --yes firebase-tools@15 deploy --only hosting,functions --project skwirls-ventures-llc-website --non-interactive
+        run: npx --yes firebase-tools@15 deploy --only hosting,functions --project skwirls-ventures-llc-website --non-interactive --force

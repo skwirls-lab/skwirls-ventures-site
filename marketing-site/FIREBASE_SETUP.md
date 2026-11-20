@@ -27,40 +27,57 @@ marketing-site/
 
 ## One-time setup
 
-1. **Upgrade to Blaze.** In the Firebase console, open the project and upgrade it to the Blaze plan. Cloud Functions requires it.
-2. **Set a budget alert.** In Google Cloud console → Billing → Budgets & alerts, set e.g. $5/month with email alerts. Functions are capped at 2 instances in `functions/src/index.ts`.
-3. **Install the Firebase CLI** on your computer and sign in: `npm i -g firebase-tools`, then `firebase login`.
-4. **Store the Resend key** (from `marketing-site/`):
-   ```sh
-   firebase functions:secrets:set RESEND_API_KEY
-   ```
-   Paste the key when prompted.
-5. **Deploy once by hand.** The first deploy enables the Google Cloud APIs the project needs, which the CI service account may not be allowed to do:
-   ```sh
-   cd marketing-site
-   npm ci && npm --prefix functions ci
-   firebase deploy --only hosting,functions
-   ```
-   The site is then live at `https://skwirls-ventures-llc-website.web.app`. Test it there, including one contact-form message to yourself.
-6. **Create the CI service account.** In Google Cloud console → IAM & Admin → Service accounts, create e.g. `github-deployer` with these roles:
-   - Firebase Admin
-   - Cloud Functions Admin
-   - Service Account User
-   - Secret Manager Admin (the deploy checks the Resend secret and grants the function access to it)
-   - API Keys Viewer
-   - Artifact Registry Administrator
+No Firebase CLI needed: billing is set in the console, the Google Cloud side in **Cloud Shell** (the `>_` icon at the top of the Google Cloud console, already signed in), and the first deploy runs from GitHub Actions.
 
-   Then create a JSON key for it (*Keys → Add key → JSON*). If a deploy later fails with a permission error, the Actions log names the missing permission; add the matching role.
-7. **Add the GitHub secret.** In GitHub, open repo → Settings → Secrets and variables → Actions → *New repository secret*. Name it `FIREBASE_SERVICE_ACCOUNT_SKWIRLS_VENTURES_LLC_WEBSITE` and paste the whole JSON key file as the value. Delete the downloaded key file afterwards.
-8. **Connect the domain.** Firebase console → Hosting → *Add custom domain* → `www.skwirls.com`, plus `skwirls.com` set to redirect to it. Add the DNS records Firebase shows at your registrar and remove the old records pointing at the previous host. Certificates can take a few hours.
-9. **Check Resend.** Confirm `skwirls.com` is still verified in Resend, since emails are sent from `john@skwirls.com`.
+1. **Upgrade to Blaze.** In the Firebase console, open the project and upgrade it to the Blaze plan. Then set a budget alert under Google Cloud console → Billing → Budgets & alerts, e.g. $5/month.
+2. **Enable APIs and allow builds.** In Cloud Shell:
+   ```sh
+   PROJECT=skwirls-ventures-llc-website
+   gcloud config set project $PROJECT
+   gcloud services enable cloudfunctions.googleapis.com run.googleapis.com \
+     cloudbuild.googleapis.com artifactregistry.googleapis.com eventarc.googleapis.com \
+     pubsub.googleapis.com secretmanager.googleapis.com firebasehosting.googleapis.com \
+     firebase.googleapis.com cloudbilling.googleapis.com cloudresourcemanager.googleapis.com \
+     iam.googleapis.com apikeys.googleapis.com firebaseextensions.googleapis.com \
+     compute.googleapis.com
+   PROJECT_NUMBER=$(gcloud projects describe $PROJECT --format='value(projectNumber)')
+   gcloud projects add-iam-policy-binding $PROJECT \
+     --member="serviceAccount:${PROJECT_NUMBER}-compute@developer.gserviceaccount.com" \
+     --role=roles/cloudbuild.builds.builder --condition=None --quiet > /dev/null
+   ```
+   The last command lets Cloud Build (which builds the functions) do its job; newer projects don't grant that automatically.
+3. **Store the Resend key** in Secret Manager. Paste it at the hidden prompt so it doesn't land in shell history:
+   ```sh
+   read -rsp "Resend API key: " RESEND_KEY; echo
+   printf '%s' "$RESEND_KEY" | gcloud secrets create RESEND_API_KEY --replication-policy=automatic --data-file=-
+   unset RESEND_KEY
+   ```
+   To change it later: `gcloud secrets versions add RESEND_API_KEY --data-file=-` the same way, then redeploy.
+4. **Create the GitHub deploy account and key:**
+   ```sh
+   gcloud iam service-accounts create github-deployer --display-name="GitHub Actions deployer"
+   SA=github-deployer@$PROJECT.iam.gserviceaccount.com
+   for ROLE in roles/firebase.admin roles/cloudfunctions.admin roles/run.admin \
+       roles/iam.serviceAccountUser roles/secretmanager.admin roles/serviceusage.apiKeysViewer \
+       roles/artifactregistry.admin roles/serviceusage.serviceUsageConsumer; do
+     gcloud projects add-iam-policy-binding $PROJECT --member="serviceAccount:$SA" \
+       --role=$ROLE --condition=None --quiet > /dev/null && echo "granted $ROLE"
+   done
+   gcloud iam service-accounts keys create ~/github-deployer-key.json --iam-account=$SA
+   cat ~/github-deployer-key.json
+   ```
+   If key creation fails with `iam.disableServiceAccountKeyCreation`, an organization policy blocks keys. The workflows would then need to switch to keyless Workload Identity Federation.
+5. **Add the GitHub secret.** In GitHub, open repo → Settings → Secrets and variables → Actions → *New repository secret*. Name it `FIREBASE_SERVICE_ACCOUNT_SKWIRLS_VENTURES_LLC_WEBSITE` and paste the whole JSON printed above, braces included. Then delete the key from Cloud Shell: `rm ~/github-deployer-key.json`.
+6. **First deploy.** Merge the branch into `main`; the *Deploy marketing site* workflow runs automatically (watch it under the repo's Actions tab). Later you can re-run it any time from Actions → *Deploy marketing site* → *Run workflow*. The site is then live at `https://skwirls-ventures-llc-website.web.app`. Test it there, including one contact-form message to yourself. If the workflow fails on a permission, its log names the missing permission; grant the matching role to `github-deployer` and re-run.
+7. **Connect the domain.** Firebase console → Hosting → *Add custom domain* → `www.skwirls.com`, plus `skwirls.com` set to redirect to it. Add the DNS records Firebase shows at your registrar and remove the old ones. Certificates can take a few hours.
+8. **Check Resend.** Confirm `skwirls.com` is still verified in Resend, since emails are sent from `john@skwirls.com`.
 
 ## Day to day
 
 - **Publish a blog post:** add `content/blog/<slug>.mdx` with frontmatter `title`, `date` (`YYYY-MM-DD`) and `excerpt`. Optional fields: `author`, `tags`, `category` (`tech` / `creative` / `both`) and `readingTime`. Merge to `main`. The deploy workflow rebuilds and publishes it in a few minutes. Files ending `.mdx.schedule` or `.mdx.bkp` aren't published.
 - **Previews:** every pull request that touches `marketing-site/` gets a temporary `skwirls-ventures-llc-website--pr…web.app` link, posted as a PR comment, for 7 days. Previews use the live `consult` function, so test submissions send real email.
 - **Logs:** `firebase functions:log`, or Google Cloud console → Logging.
-- **Manual deploy:** `firebase deploy --only hosting,functions` from `marketing-site/`. The predeploy hooks build both parts.
+- **Manual deploy:** Actions → *Deploy marketing site* → *Run workflow*. With the Firebase CLI installed, `firebase deploy --only hosting,functions` from `marketing-site/` also works; the predeploy hooks build both parts.
 
 ## Local development
 
