@@ -46,6 +46,18 @@ No Firebase CLI needed: billing is set in the console, the Google Cloud side in 
      --role=roles/cloudbuild.builds.builder --condition=None --quiet > /dev/null
    ```
    The last command lets Cloud Build (which builds the functions) do its job; newer projects don't grant that automatically.
+
+   Then allow public access in this project. The organization's default policy (`iam.allowedPolicyMemberDomains`) only permits granting access to accounts in the skwirls.com Workspace, which blocks making the `consult` function public (`allUsers`). This sets an exception for this project only:
+   ```sh
+   cat > ~/policy.yaml <<'POLICY'
+   name: projects/skwirls-ventures-llc-website/policies/iam.allowedPolicyMemberDomains
+   spec:
+     rules:
+     - allowAll: true
+   POLICY
+   gcloud org-policies set-policy ~/policy.yaml
+   ```
+   This needs the Organization Policy Administrator role at the organization level.
 3. **Store the Resend key** in Secret Manager. Paste it at the hidden prompt so it doesn't land in shell history:
    ```sh
    read -rsp "Resend API key: " RESEND_KEY; echo
