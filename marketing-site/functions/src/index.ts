@@ -14,6 +14,9 @@ export const consult = onRequest(
     // Scale to zero when idle; cap instances to bound cost if traffic spikes.
     minInstances: 0,
     maxInstances: 2,
+    // Public so the site's form (via the Hosting rewrite) can call it. This needs
+    // the project's iam.allowedPolicyMemberDomains exception (FIREBASE_SETUP.md).
+    invoker: "public",
     memory: "256MiB",
     timeoutSeconds: 30,
   },
