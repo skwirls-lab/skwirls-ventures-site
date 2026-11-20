@@ -1,0 +1,51 @@
+# Deploys the marketing site (Firebase Hosting + Cloud Functions) to the
+# skwirls-ventures-llc-website project on every push to main that touches it.
+name: Deploy marketing site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "marketing-site/**"
+      - ".github/workflows/deploy-marketing-site.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-marketing-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: marketing-site
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            marketing-site/package-lock.json
+            marketing-site/functions/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm --prefix functions ci
+
+      - name: Test
+        run: |
+          npm test
+          npm --prefix functions test
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SKWIRLS_VENTURES_LLC_WEBSITE }}
+
+      # The predeploy hooks in firebase.json build the site and the functions.
+      - name: Deploy to Firebase
+        run: npx --yes firebase-tools@15 deploy --only hosting,functions --project skwirls-ventures-llc-website --non-interactive

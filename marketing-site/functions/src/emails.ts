@@ -1,13 +1,7 @@
-import { NextRequest, NextResponse } from "next/server";
-import {
-  escapeHtml,
-  MAX_CONSULT_BODY_BYTES,
-  safeEmailSubject,
-  validateConsultForm,
-  type ConsultForm,
-} from "../../../lib/consult-validation";
+// HTML email templates for the consultation form (moved from the former Next.js API route).
+import { escapeHtml, type ConsultForm } from "./validation.js";
 
-const serviceLabels: Record<string, string> = {
+export const serviceLabels: Record<string, string> = {
   reach: "REACH - Get Found Online",
   optimize: "OPTIMIZE - Website & Conversion",
   operate: "OPERATE - Business Automation",
@@ -15,42 +9,12 @@ const serviceLabels: Record<string, string> = {
   other: "Other / Not Sure Yet",
 };
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.skwirls.com";
-
-// Behind a proxy (e.g. Firebase App Hosting / Cloud Run) the server may see an
-// internal host and plain http, so compare the Origin's host against the
-// forwarded host, the Host header, and the configured public site host.
-function getAllowedHosts(request: NextRequest): Set<string> {
-  const hosts = new Set<string>([request.nextUrl.host]);
-  const forwardedHost = request.headers.get("x-forwarded-host");
-  if (forwardedHost) hosts.add(forwardedHost.split(",")[0].trim());
-  const hostHeader = request.headers.get("host");
-  if (hostHeader) hosts.add(hostHeader);
-  try {
-    hosts.add(new URL(BASE_URL).host);
-  } catch {
-    // ignore invalid NEXT_PUBLIC_SITE_URL
-  }
-  return hosts;
-}
-
-function getSameOriginHeaders(request: NextRequest): Record<string, string> | null {
-  const origin = request.headers.get("origin");
-  if (!origin) return {};
-
-  try {
-    const originUrl = new URL(origin);
-    if (!getAllowedHosts(request).has(originUrl.host)) {
-      return null;
-    }
-    return { "Access-Control-Allow-Origin": origin };
-  } catch {
-    return null;
-  }
-}
+// Public site URL, used for image links in the emails.
+export const SITE_URL = process.env.SITE_URL || "https://www.skwirls.com";
+const BASE_URL = SITE_URL;
 
 // HTML Email Template for Lead Notification (to you)
-const getLeadNotificationEmail = (data: ConsultForm) => {
+export const getLeadNotificationEmail = (data: ConsultForm) => {
   const serviceLabel = escapeHtml(serviceLabels[data.service] || data.service);
   const timestamp = new Date().toLocaleString("en-US", {
     timeZone: "America/New_York",
@@ -217,7 +181,7 @@ const getLeadNotificationEmail = (data: ConsultForm) => {
 };
 
 // HTML Email Template for Confirmation (to submitter)
-const getConfirmationEmail = (data: ConsultForm) => {
+export const getConfirmationEmail = (data: ConsultForm) => {
   const serviceLabel = escapeHtml(serviceLabels[data.service] || data.service);
 
   return `<!DOCTYPE html>
@@ -381,133 +345,3 @@ const getConfirmationEmail = (data: ConsultForm) => {
   </tr>
 </table>`;
 };
-
-// Send email via Resend
-async function sendEmail(to: string, subject: string, htmlBody: string, replyTo?: string) {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    throw new Error("RESEND_API_KEY is not configured");
-  }
-
-  const payload: Record<string, unknown> = {
-    from: "john@skwirls.com",
-    to,
-    subject,
-    html: htmlBody,
-  };
-
-  if (replyTo) {
-    payload.reply_to = replyTo;
-  }
-
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      "Authorization": `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
-
-  if (!response.ok) {
-    const error = await response.text();
-    throw new Error(`Resend API error: ${response.status} - ${error}`);
-  }
-
-  return await response.json();
-}
-
-export async function OPTIONS(request: NextRequest) {
-  const headers = getSameOriginHeaders(request);
-  if (!headers) return new NextResponse(null, { status: 403 });
-  return new NextResponse(null, {
-    status: 204,
-    headers: { ...headers, "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" },
-  });
-}
-
-export async function POST(request: NextRequest) {
-  const responseHeaders = getSameOriginHeaders(request);
-  if (!responseHeaders) {
-    return NextResponse.json({ error: "Origin not allowed." }, { status: 403 });
-  }
-  try {
-    const contentLength = Number(request.headers.get("content-length") || 0);
-    if (contentLength > MAX_CONSULT_BODY_BYTES) {
-      return NextResponse.json(
-        { error: "Request is too large." },
-        { status: 413, headers: responseHeaders }
-      );
-    }
-
-    const rawBody = await request.text();
-    if (Buffer.byteLength(rawBody, "utf8") > MAX_CONSULT_BODY_BYTES) {
-      return NextResponse.json(
-        { error: "Request is too large." },
-        { status: 413, headers: responseHeaders }
-      );
-    }
-
-    let parsedBody: unknown;
-    try {
-      parsedBody = JSON.parse(rawBody);
-    } catch {
-      return NextResponse.json(
-        { error: "Request body must be valid JSON." },
-        { status: 400, headers: responseHeaders }
-      );
-    }
-
-    const validation = validateConsultForm(parsedBody);
-    if (!validation.ok) {
-      return NextResponse.json(
-        { error: validation.error },
-        { status: 400, headers: responseHeaders }
-      );
-    }
-    const data: ConsultForm = validation.data;
-
-    const subjectName = safeEmailSubject(data.name);
-    if (!subjectName) {
-      return NextResponse.json(
-        { error: "Please provide a valid name." },
-        { status: 400, headers: responseHeaders }
-      );
-    }
-
-    if (!process.env.RESEND_API_KEY) {
-      console.error("Consultation form unavailable: RESEND_API_KEY is not configured.");
-      return NextResponse.json(
-        { error: "The contact form is temporarily unavailable. Please try again later." },
-        { status: 503, headers: responseHeaders }
-      );
-    }
-
-
-    // Send both emails in parallel
-    await Promise.all([
-      sendEmail(
-        "john@skwirls.com",
-        `🚨 New Consultation Request - ${subjectName}`,
-        getLeadNotificationEmail(data),
-        data.email
-      ),
-      sendEmail(
-        data.email,
-        "Consultation Request Received | Skwirls Ventures",
-        getConfirmationEmail(data)
-      ),
-    ]);
-
-    return NextResponse.json(
-      { success: true, message: "Thank you! Your message has been sent." },
-      { headers: responseHeaders }
-    );
-  } catch (error) {
-    console.error("Consultation form error:", error);
-    return NextResponse.json(
-      { error: "Failed to send message. Please try again later." },
-      { status: 500, headers: responseHeaders }
-    );
-  }
-}

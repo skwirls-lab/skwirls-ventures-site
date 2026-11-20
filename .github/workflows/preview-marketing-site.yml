@@ -1,0 +1,44 @@
+# Builds the marketing site for each pull request and deploys it to a
+# temporary Firebase Hosting preview channel; the link is posted on the PR.
+# Previews share the live Cloud Function, so the contact form sends real email.
+name: Preview marketing site
+
+on:
+  pull_request:
+    paths:
+      - "marketing-site/**"
+      - ".github/workflows/preview-marketing-site.yml"
+
+permissions:
+  checks: write
+  contents: read
+  pull-requests: write
+
+jobs:
+  preview:
+    # Secrets aren't available to pull requests from forks.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: marketing-site/package-lock.json
+
+      - name: Install, test and build
+        working-directory: marketing-site
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          entryPoint: marketing-site
+          projectId: skwirls-ventures-llc-website
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SKWIRLS_VENTURES_LLC_WEBSITE }}
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          expires: 7d

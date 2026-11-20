@@ -34,8 +34,14 @@ const components = {
   hr: (props: any) => <hr className="border-barkSurface my-8" {...props} />,
 };
 
+// Next 14's static export rejects a dynamic route with zero pages, so while no
+// posts are published emit one placeholder that renders "not found".
+// firebase.json excludes it from the deploy.
+const NO_POSTS_PLACEHOLDER = "_no-posts";
+
 export async function generateStaticParams() {
   const slugs = getAllSlugs();
+  if (slugs.length === 0) return [{ slug: NO_POSTS_PLACEHOLDER }];
   return slugs.map((slug) => ({
     slug: slug,
   }));

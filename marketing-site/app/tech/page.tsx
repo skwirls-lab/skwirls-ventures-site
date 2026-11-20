@@ -67,7 +67,7 @@ export default function TechPage() {
           </div>
           <div className="relative h-96 md:h-[28rem] rounded-xl overflow-hidden border border-barkSurface shadow-2xl group">
             <Image
-              src="/images/tech_reach.png"
+              src="/images/tech_reach.webp"
               alt="Get Found Online"
               fill
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
@@ -82,7 +82,7 @@ export default function TechPage() {
         <div className="section-pad grid md:grid-cols-2 gap-8 items-center">
           <div className="order-2 md:order-1 relative h-96 md:h-[28rem] rounded-xl overflow-hidden border border-barkSurface shadow-2xl group">
             <Image
-              src="/images/tech_optimize.png"
+              src="/images/tech_optimize.webp"
               alt="Turn Visibility Into Customers"
               fill
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
@@ -152,7 +152,7 @@ export default function TechPage() {
           </div>
           <div className="relative h-96 md:h-[28rem] rounded-xl overflow-hidden border border-barkSurface shadow-2xl group">
             <Image
-              src="/images/tech_operate.png"
+              src="/images/tech_operate.webp"
               alt="Run Your Business Smarter"
               fill
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
