@@ -53,7 +53,7 @@ No Firebase CLI needed: billing is set in the console, the Google Cloud side in 
    unset RESEND_KEY
    ```
    To change it later: `gcloud secrets versions add RESEND_API_KEY --data-file=-` the same way, then redeploy.
-4. **Create the GitHub deploy account and key:**
+4. **Create the GitHub deploy account:**
    ```sh
    gcloud iam service-accounts create github-deployer --display-name="GitHub Actions deployer"
    SA=github-deployer@$PROJECT.iam.gserviceaccount.com
@@ -63,11 +63,22 @@ No Firebase CLI needed: billing is set in the console, the Google Cloud side in 
      gcloud projects add-iam-policy-binding $PROJECT --member="serviceAccount:$SA" \
        --role=$ROLE --condition=None --quiet > /dev/null && echo "granted $ROLE"
    done
-   gcloud iam service-accounts keys create ~/github-deployer-key.json --iam-account=$SA
-   cat ~/github-deployer-key.json
    ```
-   If key creation fails with `iam.disableServiceAccountKeyCreation`, an organization policy blocks keys. The workflows would then need to switch to keyless Workload Identity Federation.
-5. **Add the GitHub secret.** In GitHub, open repo → Settings → Secrets and variables → Actions → *New repository secret*. Name it `FIREBASE_SERVICE_ACCOUNT_SKWIRLS_VENTURES_LLC_WEBSITE` and paste the whole JSON printed above, braces included. Then delete the key from Cloud Shell: `rm ~/github-deployer-key.json`.
+5. **Let GitHub sign in without a key** (Workload Identity Federation). GitHub Actions proves to Google which repository a run comes from, and only `skwirls-lab/skwirls-ventures-site` may act as `github-deployer`. There's no key file to store or leak:
+   ```sh
+   gcloud services enable iamcredentials.googleapis.com sts.googleapis.com
+   gcloud iam workload-identity-pools create github --location=global --display-name="GitHub Actions"
+   gcloud iam workload-identity-pools providers create-oidc github-repo \
+     --location=global --workload-identity-pool=github --display-name="skwirls-ventures-site" \
+     --issuer-uri="https://token.actions.githubusercontent.com" \
+     --attribute-mapping="google.subject=assertion.sub,attribute.repository=assertion.repository" \
+     --attribute-condition="assertion.repository=='skwirls-lab/skwirls-ventures-site'"
+   gcloud iam service-accounts add-iam-policy-binding $SA --role=roles/iam.workloadIdentityUser \
+     --member="principalSet://iam.googleapis.com/projects/${PROJECT_NUMBER}/locations/global/workloadIdentityPools/github/attribute.repository/skwirls-lab/skwirls-ventures-site" \
+     --condition=None --quiet > /dev/null
+   echo "projects/${PROJECT_NUMBER}/locations/global/workloadIdentityPools/github/providers/github-repo"
+   ```
+   Then in GitHub open repo → Settings → Secrets and variables → Actions → **Variables** tab (not Secrets) → *New repository variable*. Name it `GCP_WORKLOAD_IDENTITY_PROVIDER` and use the `projects/…/providers/github-repo` line printed above as the value. It identifies the sign-in setup and isn't secret.
 6. **First deploy.** Merge the branch into `main`; the *Deploy marketing site* workflow runs automatically (watch it under the repo's Actions tab). Later you can re-run it any time from Actions → *Deploy marketing site* → *Run workflow*. The site is then live at `https://skwirls-ventures-llc-website.web.app`. Test it there, including one contact-form message to yourself. If the workflow fails on a permission, its log names the missing permission; grant the matching role to `github-deployer` and re-run.
 7. **Connect the domain.** Firebase console → Hosting → *Add custom domain* → `www.skwirls.com`, plus `skwirls.com` set to redirect to it. Add the DNS records Firebase shows at your registrar and remove the old ones. Certificates can take a few hours.
 8. **Check Resend.** Confirm `skwirls.com` is still verified in Resend, since emails are sent from `john@skwirls.com`.

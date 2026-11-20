@@ -10,6 +10,10 @@ on:
       - ".github/workflows/deploy-marketing-site.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+  id-token: write # lets the job sign in to Google Cloud without a key
+
 concurrency:
   group: deploy-marketing-site
   cancel-in-progress: false
@@ -41,10 +45,13 @@ jobs:
           npm test
           npm --prefix functions test
 
+      # Keyless sign-in (Workload Identity Federation) as the github-deployer
+      # service account; see FIREBASE_SETUP.md.
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
         with:
-          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SKWIRLS_VENTURES_LLC_WEBSITE }}
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: github-deployer@skwirls-ventures-llc-website.iam.gserviceaccount.com
 
       # The predeploy hooks in firebase.json build the site and the functions.
       # --force lets the CLI set the Artifact Registry cleanup policy for
