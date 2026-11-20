@@ -9,6 +9,8 @@ type Props = {
   children: React.ReactNode;
   variant?: Variant;
   className?: string;   // optional escape hatch
+  target?: React.HTMLAttributeAnchorTarget;
+  rel?: string;
 };
 
 export default function Button({
@@ -17,6 +19,8 @@ export default function Button({
   children,
   variant = "creative",
   className,
+  target,
+  rel,
 }: Props) {
   const base =
     "inline-flex items-center justify-center gap-2 rounded-md font-medium px-4 py-2 transition-all duration-300 ease-out hover:scale-105 active:scale-95";
@@ -36,6 +40,8 @@ export default function Button({
       ? ({ children }: { children: React.ReactNode }) => (
           <Link
             href={href}
+            target={target}
+            rel={rel}
             className={clsx(
               base,
               "bg-bark text-neutral-100 border border-neutral-700 hover:border-neutral-500",
@@ -69,7 +75,7 @@ export default function Button({
   // Render simple variants
   const classes = clsx(base, simpleStyles[variant], className);
 
-  if (href) return <Link href={href} className={classes}>{children}</Link>;
+  if (href) return <Link href={href} target={target} rel={rel} className={classes}>{children}</Link>;
   return (
     <button onClick={onClick} className={classes}>
       {children}

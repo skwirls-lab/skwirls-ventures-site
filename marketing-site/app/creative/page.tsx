@@ -63,7 +63,7 @@ export default function Creative() {
           {/* Section 1 Image */}
           <div className="relative h-96 md:h-[28rem] rounded-xl overflow-hidden border border-barkSurface shadow-2xl group">
             <Image
-              src="/images/creative_section1.png"
+              src="/images/creative_section1.webp"
               alt="More Than A Gamer Nerd"
               fill
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
@@ -79,7 +79,7 @@ export default function Creative() {
           {/* Section 2 Image */}
           <div className="order-2 md:order-1 relative h-96 md:h-[28rem] rounded-xl overflow-hidden border border-barkSurface shadow-2xl group">
             <Image
-              src="/images/creative_section2.png"
+              src="/images/creative_section2.webp"
               alt="The Burrow & What's Next"
               fill
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
@@ -155,7 +155,7 @@ export default function Creative() {
           {/* Section 3 Image */}
           <div className="relative h-96 md:h-[28rem] rounded-xl overflow-hidden border border-barkSurface shadow-2xl group">
             <Image
-              src="/images/creative_section3.png"
+              src="/images/creative_section3.webp"
               alt="The World of Sylvanholt"
               fill
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"

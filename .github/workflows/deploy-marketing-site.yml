@@ -1,0 +1,60 @@
+# Deploys the marketing site (Firebase Hosting + Cloud Functions) to the
+# skwirls-ventures-llc-website project on every push to main that touches it.
+name: Deploy marketing site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "marketing-site/**"
+      - ".github/workflows/deploy-marketing-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # lets the job sign in to Google Cloud without a key
+
+concurrency:
+  group: deploy-marketing-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: marketing-site
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            marketing-site/package-lock.json
+            marketing-site/functions/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm --prefix functions ci
+
+      - name: Test
+        run: |
+          npm test
+          npm --prefix functions test
+
+      # Keyless sign-in (Workload Identity Federation) as the github-deployer
+      # service account; see FIREBASE_SETUP.md.
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: github-deployer@skwirls-ventures-llc-website.iam.gserviceaccount.com
+
+      # The predeploy hooks in firebase.json build the site and the functions.
+      # --force lets the CLI set the Artifact Registry cleanup policy for
+      # function images without an interactive prompt.
+      - name: Deploy to Firebase
+        run: npx --yes firebase-tools@15 deploy --only hosting,functions --project skwirls-ventures-llc-website --non-interactive --force
