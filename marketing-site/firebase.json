@@ -4,7 +4,7 @@
     "cleanUrls": true,
     "trailingSlash": false,
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "blog/_no-posts*"],
-    "predeploy": ["npm --prefix \"$PROJECT_DIR\" run build"],
+    "predeploy": ["npm --prefix \"$PROJECT_DIR\" run build >&2"],
     "rewrites": [
       {
         "source": "/api/consult",
@@ -28,7 +28,7 @@
       "codebase": "default",
       "runtime": "nodejs22",
       "ignore": ["node_modules", ".git", "test", "*.log"],
-      "predeploy": ["npm --prefix \"$RESOURCE_DIR\" run build"]
+      "predeploy": ["npm --prefix \"$RESOURCE_DIR\" run build >&2"]
     }
   ],
   "emulators": {

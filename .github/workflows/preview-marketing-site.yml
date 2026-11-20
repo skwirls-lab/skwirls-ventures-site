@@ -31,11 +31,10 @@ jobs:
           cache: npm
           cache-dependency-path: marketing-site/package-lock.json
 
-      - name: Install, test and build
+      - name: Install and test
         run: |
           npm ci
           npm test
-          npm run build
 
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
@@ -43,12 +42,14 @@ jobs:
           workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: github-deployer@skwirls-ventures-llc-website.iam.gserviceaccount.com
 
+      # The hosting predeploy hook in firebase.json builds the site; it logs to
+      # stderr so stdout carries only the CLI's --json result.
       - name: Deploy preview channel
         id: preview
         run: |
           npx --yes firebase-tools@15 hosting:channel:deploy "pr-${{ github.event.pull_request.number }}" \
             --expires 7d --project skwirls-ventures-llc-website --json > "$RUNNER_TEMP/channel.json"
-          URL=$(node -e 'const r = require(process.argv[1]); console.log(Object.values(r.result)[0].url)' "$RUNNER_TEMP/channel.json")
+          URL=$(node "$GITHUB_WORKSPACE/.github/scripts/channel-url.mjs" "$RUNNER_TEMP/channel.json")
           echo "url=$URL" >> "$GITHUB_OUTPUT"
 
       - name: Post preview link
