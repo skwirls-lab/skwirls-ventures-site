@@ -196,7 +196,7 @@ export default function TechPage() {
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             {/*<Button
-              href="mailto:contact@skwirls.com?subject=Consulting%20Inquiry"
+              href="mailto:john@skwirls.com?subject=Consulting%20Inquiry"
               variant="tech"
             >
               Book a Consult

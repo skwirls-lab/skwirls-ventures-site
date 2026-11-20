@@ -201,7 +201,7 @@ export default function ConsultPage() {
             {submitStatus === "error" && (
               <div className="p-4 bg-emberDeep/10 border border-emberDeep/30 rounded-lg text-emberDeep animate-fade-in">
                 <p className="font-medium">✗ Something went wrong.</p>
-                <p className="text-sm mt-1">Please try again or email me directly at contact@skwirls.com</p>
+                <p className="text-sm mt-1">Please try again or email me directly at john@skwirls.com</p>
               </div>
             )}
           </form>

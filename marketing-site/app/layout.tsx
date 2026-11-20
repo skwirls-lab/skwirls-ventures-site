@@ -10,7 +10,7 @@ const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfa
 export const metadata: Metadata = {
   title: "Skwirls Ventures — John Crowley",
   description: "John “Skwirls” Crowley is a technology consultant and content creator helping businesses grow online while building creative projects, streams, and digital experiences.",
-  icons: { icon: "/icon.png", apple: "/apple-touch-icon.png" },
+  icons: { icon: "/icon.png", apple: "/icon.png" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
