@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import Portal from "./Portal";
+import { navLinks as links } from "../lib/site";
 
 export default function NavBar() {
   const [open, setOpen] = useState(false);
@@ -30,42 +30,43 @@ export default function NavBar() {
   return () => document.body.classList.remove("overflow-hidden");
   }, [open]);
 
-  const links = [
-    { href: "/creative", label: "Creative" },
-    { href: "/tech", label: "Tech" },
-    { href: "/blog", label: "Blog" },
-    { href: "/membership", label: "Membership" },
-    { href: "/about", label: "About" },
-  ];
-
   return (
     <header className="sticky top-0 z-40 backdrop-blur bg-bark/70 border-b border-barkSurface">
-      <nav className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+      <nav className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
         {/* Logo */}
         <Link
           href="/"
           className="flex items-center gap-3 group shrink-0"
           aria-label="Skwirls Ventures home"
         >
-          <Image
-            src="/brand/Skwirls_general_logo_white--large.png"
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/skwirls-ventures-logo.svg"
             alt="Skwirls Ventures"
-            width={160}
-            height={40}
-            unoptimized
-            className="h-8 w-auto md:h-9 lg:h-10 logo-glow transition duration-300 ease-out group-hover:brightness-110"
-            sizes="(max-width: 480px) 120px, (max-width: 768px) 150px, 160px"
-            priority
+            width={120}
+            height={48}
+            className="h-11 w-auto md:h-12 logo-glow transition duration-300 ease-out group-hover:brightness-110"
           />
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-5 text-sm text-neutral-300">
+        <div className="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-300">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="nav-link hover:text-white">
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={pathname.startsWith(l.href) ? "page" : undefined}
+              className={`nav-link hover:text-white ${pathname.startsWith(l.href) ? "text-cream" : ""}`}
+            >
               {l.label}
             </Link>
           ))}
+          <Link
+            href="/consult"
+            className="rounded-md bg-ember px-4 py-2 font-semibold text-bark transition-all duration-300 ease-out hover:shadow-glowEmber"
+          >
+            Book a consult
+          </Link>
         </div>
 
         {/* Mobile hamburger */}
@@ -121,6 +122,13 @@ export default function NavBar() {
                     {l.label}
                     </Link>
                 ))}
+                <Link
+                    href="/consult"
+                    onClick={() => setOpen(false)}
+                    className="mt-6 rounded-md bg-ember px-4 py-3 text-center text-lg font-semibold text-bark"
+                >
+                    Book a consult
+                </Link>
                 </nav>
             </div>
             </div>

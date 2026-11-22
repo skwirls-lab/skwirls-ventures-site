@@ -6,12 +6,12 @@ import Image from "next/image";
 
 // Custom MDX components for styling
 const components = {
-  h1: (props: any) => <h1 className="text-3xl md:text-4xl font-[var(--font-playfair)] mt-8 mb-4 text-neutral-100" {...props} />,
-  h2: (props: any) => <h2 className="text-2xl md:text-3xl font-[var(--font-playfair)] mt-8 mb-4 text-neutral-100" {...props} />,
-  h3: (props: any) => <h3 className="text-xl md:text-2xl font-[var(--font-playfair)] mt-6 mb-3 text-neutral-100" {...props} />,
+  h1: (props: any) => <h1 className="text-3xl md:text-4xl font-display mt-8 mb-4 text-neutral-100" {...props} />,
+  h2: (props: any) => <h2 className="text-2xl md:text-3xl font-display mt-8 mb-4 text-neutral-100" {...props} />,
+  h3: (props: any) => <h3 className="text-xl md:text-2xl font-display mt-6 mb-3 text-neutral-100" {...props} />,
   h4: (props: any) => <h4 className="text-lg md:text-xl font-semibold mt-4 mb-2 text-neutral-100" {...props} />,
   p: (props: any) => <p className="text-neutral-300 leading-relaxed my-4" {...props} />,
-  a: (props: any) => <a className="text-mist no-underline hover:text-mistDeep transition-colors" {...props} />,
+  a: (props: any) => <a className="text-link" {...props} />,
   strong: (props: any) => <strong className="text-neutral-100 font-semibold" {...props} />,
   em: (props: any) => <em className="text-neutral-300 italic" {...props} />,
   code: (props: any) => <code className="text-ember bg-barkSurface px-1.5 py-0.5 rounded text-sm" {...props} />,
@@ -69,17 +69,6 @@ export default async function BlogPost({ params }: { params: { slug: string } })
     notFound();
   }
 
-  // Determine accent colors based on category
-  const accentColor = 
-    post.category === "tech" ? "text-mist" :
-    post.category === "creative" ? "text-ember" :
-    "bg-gradient-to-r from-mist to-ember bg-clip-text text-transparent";
-
-  const borderColor = 
-    post.category === "tech" ? "rgba(78, 177, 176, 0.4)" :
-    post.category === "creative" ? "rgba(230, 169, 58, 0.4)" :
-    "transparent";
-
   return (
     <div className="space-y-12">
       {/* Back Link */}
@@ -96,20 +85,14 @@ export default async function BlogPost({ params }: { params: { slug: string } })
           {post.tags && post.tags.map((tag) => (
             <span
               key={tag}
-              className={`text-xs px-2 py-1 rounded ${
-                post.category === "tech"
-                  ? "bg-mist/10 text-mist"
-                  : post.category === "creative"
-                  ? "bg-ember/10 text-ember"
-                  : "bg-gradient-to-r from-mist/10 to-ember/10 text-neutral-300"
-              }`}
+              className="tag"
             >
               {tag}
             </span>
           ))}
         </div>
         
-        <h1 className="h1 font-[var(--font-playfair)]">
+        <h1 className="h1 font-display">
           {post.title}
         </h1>
 
@@ -137,23 +120,8 @@ export default async function BlogPost({ params }: { params: { slug: string } })
       </header>
 
       {/* Article Content */}
-      <article 
-        className="section card-hover animate-on-scroll relative"
-        style={{ 
-          animationDelay: '0.2s',
-          borderTop: post.category === "both" 
-            ? undefined
-            : `2px solid ${borderColor}`,
-        }}
-      >
-        {post.category === "both" && (
-          <div 
-            className="absolute top-0 left-0 right-0 h-[2px]"
-            style={{
-              background: "linear-gradient(to right, rgba(78, 177, 176, 0.4), rgba(230, 169, 58, 0.4))"
-            }}
-          />
-        )}
+      <article className="section animate-on-scroll relative overflow-hidden" style={{ animationDelay: '0.2s' }}>
+        <div className="accent-rule opacity-50" />
         <div className="section-pad max-w-none">
           <MDXRemote source={post.content} components={components} />
         </div>
@@ -163,7 +131,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
       <div className="text-center animate-on-scroll" style={{ animationDelay: '0.3s' }}>
         <Link 
           href="/blog"
-          className={`inline-flex items-center gap-2 text-sm font-medium hover:gap-3 transition-all ${accentColor}`}
+          className="inline-flex items-center gap-2 text-sm font-medium text-ember hover:gap-3 transition-all"
         >
           ← Back to all posts
         </Link>

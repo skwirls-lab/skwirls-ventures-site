@@ -81,7 +81,7 @@ export const getLeadNotificationEmail = (data: ConsultForm) => {
                           </tr>
                           <tr>
                             <td align="center">
-                              <img src="${BASE_URL}/images/logo-white.png" alt="Skwirls Ventures LLC" width="116" style="display:block; width:116px; height:auto; border:0;"/>
+                              <img src="${BASE_URL}/images/logo-email.png" alt="Skwirls Ventures LLC" width="116" style="display:block; width:116px; height:auto; border:0;"/>
                             </td>
                           </tr>
                         </table>
@@ -247,7 +247,7 @@ export const getConfirmationEmail = (data: ConsultForm) => {
               </tr>
               <tr>
                 <td align="center">
-                  <img src="${BASE_URL}/images/logo-white.png" alt="Skwirls Ventures LLC" width="116" style="display:block; width:116px; height:auto; border:0;"/>
+                  <img src="${BASE_URL}/images/logo-email.png" alt="Skwirls Ventures LLC" width="116" style="display:block; width:116px; height:auto; border:0;"/>
                 </td>
               </tr>
             </table>

@@ -1,35 +1,44 @@
-"use client";
-
-import { usePathname } from "next/navigation";
+import Link from "next/link";
+import { navLinks, socialLinks } from "../lib/site";
 
 export default function Footer() {
-  const pathname = usePathname();
-  const isHomePage = pathname === "/";
-
-  const getSloganColor = () => {
-    if (pathname.startsWith("/tech")) return "text-mist";
-    if (pathname.startsWith("/creative")) return "text-ember";
-    return "text-neutral-300";
-  };
-
   return (
-    <footer className="px-6 py-12 border-t border-barkSurface/80 mt-16">
-      {!isHomePage && (
-        <div className="max-w-6xl mx-auto text-center mb-8">
-          <p className={`text-lg font-[var(--font-playfair)] italic ${getSloganColor()}`}>
-            Stay rooted. Keep climbing.
+    <footer className="mt-20 border-t border-barkLine/80 py-12">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="space-y-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/skwirls-ventures-logo.svg" alt="Skwirls Ventures" width={150} height={60} className="h-14 w-auto" />
+          <p className="font-display text-xl italic text-neutral-300">
+            <span className="text-mist">Stay rooted.</span> <span className="text-ember">Keep climbing.</span>
           </p>
         </div>
-      )}
-      <div className="max-w-6xl mx-auto text-sm text-neutral-400">
-        <span className="text-xs uppercase tracking-wide">Join the community - |
-        <a href="https://discord.gg/invite/dRQpBjWZ3W" className="nav-link" aria-label="Discord"> Discord </a>| 
-        <a href="https://youtube.com/@theburrowYT" className="nav-link" aria-label="YouTube"> The Burrow YouTube </a>| 
-        <a href="https://youtube.com/@skwirls" className="nav-link" aria-label="YouTube"> Skwirls YouTube </a>| 
-        <a href="https://twitch.tv/skwirls_" className="nav-link" aria-label="Twitch"> Twitch </a>| 
-        <a href="https://instagram.com/skwirls" className="nav-link" aria-label="Instagram"> Instagram </a></span>|
+
+        <nav aria-label="Site" className="text-sm">
+          <h2 className="kicker mb-3">Explore</h2>
+          <ul className="space-y-2 text-neutral-300">
+            {navLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="nav-link">{l.label}</Link>
+              </li>
+            ))}
+            <li><Link href="/consult" className="nav-link">Book a consult</Link></li>
+            <li><Link href="/membership" className="nav-link">Membership</Link></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Community" className="text-sm">
+          <h2 className="kicker mb-3">Join the community</h2>
+          <ul className="space-y-2 text-neutral-300">
+            {socialLinks.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} target="_blank" rel="noopener noreferrer" className="nav-link">{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
-      <div className="max-w-6xl mx-auto text-sm text-neutral-400">
+
+      <div className="mx-auto mt-10 max-w-6xl px-6 text-xs text-neutral-500">
         © {new Date().getFullYear()} Skwirls Ventures, LLC • Architected with Context Engineering, fine-tuned with love
       </div>
     </footer>
