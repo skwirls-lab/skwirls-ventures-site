@@ -25,7 +25,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
     <div className="space-y-12">
       {/* Header */}
       <header className="space-y-3 animate-fade-in">
-        <h1 className="h1 font-[var(--font-playfair)]">
+        <h1 className="h1 font-display">
           What I've Been Up To
         </h1>
         <p className="lead text-neutral-300">

@@ -6,9 +6,9 @@ import Image from "next/image";
 
 // Custom MDX components for styling
 const components = {
-  h1: (props: any) => <h1 className="text-3xl md:text-4xl font-[var(--font-playfair)] mt-8 mb-4 text-neutral-100" {...props} />,
-  h2: (props: any) => <h2 className="text-2xl md:text-3xl font-[var(--font-playfair)] mt-8 mb-4 text-neutral-100" {...props} />,
-  h3: (props: any) => <h3 className="text-xl md:text-2xl font-[var(--font-playfair)] mt-6 mb-3 text-neutral-100" {...props} />,
+  h1: (props: any) => <h1 className="text-3xl md:text-4xl font-display mt-8 mb-4 text-neutral-100" {...props} />,
+  h2: (props: any) => <h2 className="text-2xl md:text-3xl font-display mt-8 mb-4 text-neutral-100" {...props} />,
+  h3: (props: any) => <h3 className="text-xl md:text-2xl font-display mt-6 mb-3 text-neutral-100" {...props} />,
   h4: (props: any) => <h4 className="text-lg md:text-xl font-semibold mt-4 mb-2 text-neutral-100" {...props} />,
   p: (props: any) => <p className="text-neutral-300 leading-relaxed my-4" {...props} />,
   a: (props: any) => <a className="text-mist no-underline hover:text-mistDeep transition-colors" {...props} />,
@@ -109,7 +109,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
           ))}
         </div>
         
-        <h1 className="h1 font-[var(--font-playfair)]">
+        <h1 className="h1 font-display">
           {post.title}
         </h1>
 

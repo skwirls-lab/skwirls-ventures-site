@@ -61,12 +61,12 @@ export default function ConsultPage() {
     <div className="space-y-12 bg-tech-animated">
       {/* Header */}
       <header className="space-y-3 animate-fade-in">
-        <Link href="/tech" className="text-mist hover:text-mistDeep text-sm inline-flex items-center gap-2 mb-4">
-          ← Back to Business & Tech
+        <Link href="/services" className="text-mist hover:text-mistDeep text-sm inline-flex items-center gap-2 mb-4">
+          ← Back to Services
         </Link>
-        <h1 className="h1 font-[var(--font-playfair)]">Book a Consultation</h1>
+        <h1 className="h1 font-display">Book a Consultation</h1>
         <p className="lead text-neutral-300">
-          Let's talk about how we can help your business grow. Fill out the form below and I'll get back to you within 1-2 business days.
+          Let's talk about how I can help your business grow. Fill out the form below and I'll get back to you within 1-2 business days.
         </p>
       </header>
 

@@ -7,17 +7,17 @@ import Image from "next/image";
 // Custom MDX components with dual-color theme styling
 const components = {
   h1: (props: any) => (
-    <h1 className="text-3xl md:text-4xl font-[var(--font-playfair)] mt-8 mb-4 text-neutral-100 animate-fade-in" {...props} />
+    <h1 className="text-3xl md:text-4xl font-display mt-8 mb-4 text-neutral-100 animate-fade-in" {...props} />
   ),
   h2: (props: any) => (
-    <h2 className="text-2xl md:text-3xl font-[var(--font-playfair)] mt-12 mb-4 text-neutral-100 relative inline-block animate-on-scroll" {...props}>
+    <h2 className="text-2xl md:text-3xl font-display mt-12 mb-4 text-neutral-100 relative inline-block animate-on-scroll" {...props}>
       <span className="relative">
         {props.children}
         <span className="absolute -bottom-2 left-0 right-0 h-[2px] bg-gradient-to-r from-mist to-ember"></span>
       </span>
     </h2>
   ),
-  h3: (props: any) => <h3 className="text-xl md:text-2xl font-[var(--font-playfair)] mt-8 mb-3 text-neutral-100" {...props} />,
+  h3: (props: any) => <h3 className="text-xl md:text-2xl font-display mt-8 mb-3 text-neutral-100" {...props} />,
   h4: (props: any) => <h4 className="text-lg md:text-xl font-semibold mt-6 mb-2 text-neutral-100" {...props} />,
   p: (props: any) => <div className="text-neutral-300 leading-relaxed my-4" {...props} />,
   a: (props: any) => <a className="text-mist no-underline hover:text-mistDeep transition-colors" {...props} />,
@@ -75,7 +75,7 @@ export default async function About() {
     <div className="space-y-12">
       {/* Header */}
       <header className="space-y-4 animate-fade-in">
-        <h1 className="h1 font-[var(--font-playfair)]">
+        <h1 className="h1 font-display">
           About John <span className="bg-gradient-to-r from-mist to-ember bg-clip-text text-transparent">"Skwirls"</span> Crowley
         </h1>
         <p className="lead text-neutral-300">
