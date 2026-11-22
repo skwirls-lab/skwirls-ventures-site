@@ -18,7 +18,7 @@ export default function Sylvanholt() {
           <div className="absolute inset-0 bg-gradient-to-r from-barkDeep via-barkDeep/85 to-barkDeep/30" />
         </div>
         <div className="relative max-w-2xl p-8 md:p-14 animate-fade-in">
-          <div className="kicker text-ember">Stories &amp; worlds</div>
+          <div className="kicker">Stories &amp; worlds</div>
           <h1 className="h1 mt-3">The World of Sylvanholt</h1>
           <p className="lead mt-5">
             A fantasy world of stories, characters and history that started with one book and keeps
@@ -89,13 +89,13 @@ export default function Sylvanholt() {
             direction as I write.
           </p>
           <ul className="mt-5 space-y-2 text-neutral-200">
-            <li className="flex gap-2"><span className="text-ember">▸</span><span><strong>Book I:</strong> Heir of the First Song. Out now; Definitive Edition on the way.</span></li>
-            <li className="flex gap-2"><span className="text-ember">▸</span><span><strong>Books II and III:</strong> in development.</span></li>
+            <li className="flex gap-2"><span className="text-mist">▸</span><span><strong>Book I:</strong> Heir of the First Song. Out now; Definitive Edition on the way.</span></li>
+            <li className="flex gap-2"><span className="text-mist">▸</span><span><strong>Books II and III:</strong> in development.</span></li>
           </ul>
         </div>
         <div className="section relative overflow-hidden p-8 md:p-10">
-          <div className="absolute left-0 right-0 top-0 h-[2px] bg-gradient-to-r from-ember to-mist" />
-          <div className="kicker text-ember">The Burrowed Crown · Book I</div>
+          <div className="accent-rule" />
+          <div className="kicker">The Burrowed Crown · Book I</div>
           <p className="mt-4 font-display text-4xl italic leading-tight text-cream md:text-5xl">Heir of the First Song</p>
           <p className="mt-5 text-sm text-neutral-300">
             Original edition available now on Amazon. Definitive Edition planned for release
@@ -113,7 +113,7 @@ export default function Sylvanholt() {
       <section id="game" className="section scroll-mt-24">
         <div className="section-pad">
           <div className="max-w-3xl">
-            <div className="kicker text-mist">The game</div>
+            <div className="kicker">The game</div>
             <h2 className="h2 mt-2">A companion video game, built with my boys</h2>
             <p className="mt-4 text-neutral-300">
               My sons and I are building a video game set in the world of The Burrowed Crown. It’s a

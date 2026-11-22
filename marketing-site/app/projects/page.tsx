@@ -76,14 +76,14 @@ export default function Projects() {
 
       {/* Apps */}
       <section id="apps" className="scroll-mt-24">
-        <div className="kicker text-mist">Apps</div>
+        <div className="kicker">Apps</div>
         <h2 className="h2 mt-2">Built and shipped</h2>
         <div className="mt-8 grid gap-6 lg:grid-cols-3">
           {apps.map((app) => (
             <article key={app.name} className="section flex flex-col p-6 md:p-8">
               <div className="flex items-center justify-between gap-3">
                 <h3 className="font-display text-2xl text-cream">{app.name}</h3>
-                <span className="tag border-mist/40 text-mist">{app.status}</span>
+                <span className="tag">{app.status}</span>
               </div>
               <p className="mt-3 text-neutral-200">{app.summary}</p>
               <ul className="mt-4 flex-1 space-y-2 text-sm text-neutral-300">
@@ -93,7 +93,7 @@ export default function Projects() {
               </ul>
               {app.href && app.cta && (
                 <div className="mt-6">
-                  <Button href={app.href} target="_blank" rel="noopener noreferrer" variant="tech" className="font-semibold">
+                  <Button href={app.href} target="_blank" rel="noopener noreferrer" variant="creative" className="font-semibold">
                     {app.cta}
                   </Button>
                 </div>
@@ -110,10 +110,10 @@ export default function Projects() {
 
       {/* Game */}
       <section className="section relative overflow-hidden">
-        <div className="absolute left-0 right-0 top-0 h-[2px] bg-gradient-to-r from-ember to-mist" />
+        <div className="accent-rule" />
         <div className="section-pad grid items-center gap-10 md:grid-cols-2">
           <div>
-            <div className="kicker text-ember">Game in development</div>
+            <div className="kicker">Game in development</div>
             <h2 className="h2 mt-2">The Burrowed Crown companion game</h2>
             <p className="mt-4 text-neutral-300">
               A video game set in the world of my novels, built with my sons. We’re developing it with
@@ -136,7 +136,7 @@ export default function Projects() {
           <Image src="/images/creative_section2.webp" alt="" fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
         </div>
         <div>
-          <div className="kicker text-ember">Channels</div>
+          <div className="kicker">Channels</div>
           <h2 className="h2 mt-2">The Burrow, streaming and what’s next</h2>
           <p className="mt-4 text-neutral-300">
             If you’ve been around for a while, you probably know me from gaming, streaming or YouTube.

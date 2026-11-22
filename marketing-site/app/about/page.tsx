@@ -20,14 +20,14 @@ const components = {
   h3: (props: any) => <h3 className="text-xl md:text-2xl font-display mt-8 mb-3 text-neutral-100" {...props} />,
   h4: (props: any) => <h4 className="text-lg md:text-xl font-semibold mt-6 mb-2 text-neutral-100" {...props} />,
   p: (props: any) => <div className="text-neutral-300 leading-relaxed my-4" {...props} />,
-  a: (props: any) => <a className="text-mist no-underline hover:text-mistDeep transition-colors" {...props} />,
+  a: (props: any) => <a className="text-link" {...props} />,
   strong: (props: any) => <strong className="text-neutral-100 font-semibold" {...props} />,
   em: (props: any) => <em className="text-neutral-300 italic" {...props} />,
   ul: (props: any) => <ul className="list-none pl-0 text-neutral-300 space-y-2 my-4" {...props} />,
   ol: (props: any) => <ol className="list-decimal list-inside text-neutral-300 space-y-2 my-4" {...props} />,
   li: (props: any) => (
     <li className="flex items-start gap-2 text-neutral-300">
-      <span className="text-ember text-xl mt-0.5">▸</span>
+      <span className="text-mist text-xl mt-0.5">▸</span>
       <span>{props.children}</span>
     </li>
   ),

@@ -8,7 +8,7 @@ export const metadata = {
 export default function Membership() {
   return (
     <div className="mx-auto max-w-2xl py-10 text-center animate-fade-in">
-      <span className="tag border-ember/40 text-ember">Coming soon</span>
+      <span className="tag">Coming soon</span>
       <h1 className="h1 mt-5">Join the Climb</h1>
       <p className="lead mx-auto mt-5">
         I’m planning a membership with behind-the-scenes access to the tools, systems and ideas I

@@ -12,7 +12,6 @@ const doors = [
     body: "A growing fantasy world that began with The Burrowed Crown. Books, a companion video game, and a wiki you can explore.",
     cta: "Enter Sylvanholt",
     image: "/images/creative_section3.webp",
-    accent: "text-ember",
   },
   {
     href: "/projects",
@@ -21,7 +20,6 @@ const doors = [
     body: "TCGTempo, Undercroft, The Burrow with my boys, and whatever I’m tinkering with this month.",
     cta: "See the projects",
     image: "/images/creative_section2.webp",
-    accent: "text-cream",
   },
   {
     href: "/services",
@@ -30,7 +28,6 @@ const doors = [
     body: "I help small businesses show up online, turn visitors into customers, and automate the busywork behind the scenes.",
     cta: "How I can help",
     image: "/images/tech_reach.webp",
-    accent: "text-mist",
   },
 ];
 
@@ -68,8 +65,15 @@ export default async function Home() {
     <div className="space-y-24">
       {/* Hero */}
       <section className="pt-10 text-center md:pt-16">
-        <div className="kicker animate-fade-in">Skwirls Ventures</div>
-        <h1 className="h1 mt-5 animate-fade-in md:text-7xl" style={{ animationDelay: "0.1s" }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/brand/skwirls-icon.svg"
+          alt="Skwirls Ventures"
+          width={128}
+          height={128}
+          className="mx-auto h-28 w-28 animate-fade-in md:h-32 md:w-32"
+        />
+        <h1 className="h1 mt-6 animate-fade-in md:text-7xl" style={{ animationDelay: "0.1s" }}>
           <span className="text-mist">Stay rooted.</span>{" "}
           <span className="italic text-ember">Keep climbing.</span>
         </h1>
@@ -111,7 +115,7 @@ export default async function Home() {
                 <div className="kicker">{door.kicker}</div>
                 <h2 className="mt-2 font-display text-2xl text-cream">{door.title}</h2>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-neutral-300">{door.body}</p>
-                <span className={`mt-5 text-sm font-semibold ${door.accent}`}>
+                <span className="mt-5 text-sm font-semibold text-ember">
                   {door.cta} <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">→</span>
                 </span>
               </div>
@@ -137,10 +141,10 @@ export default async function Home() {
 
       {/* Book callout */}
       <section className="section relative overflow-hidden">
-        <div className="absolute left-0 right-0 top-0 h-[2px] bg-gradient-to-r from-ember to-mist" />
+        <div className="accent-rule" />
         <div className="section-pad grid items-center gap-8 md:grid-cols-[1.5fr_1fr]">
           <div>
-            <div className="kicker text-ember">The Burrowed Crown · Book I</div>
+            <div className="kicker">The Burrowed Crown · Book I</div>
             <h2 className="h2 mt-2">Heir of the First Song</h2>
             <p className="mt-4 text-neutral-300">
               The story that started Sylvanholt. The original edition is on Amazon now, and a

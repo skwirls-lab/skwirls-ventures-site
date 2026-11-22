@@ -25,6 +25,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
     <div className="space-y-12">
       {/* Header */}
       <header className="space-y-3 animate-fade-in">
+        <div className="kicker">Journal</div>
         <h1 className="h1 font-display">
           What I've Been Up To
         </h1>
@@ -46,40 +47,13 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
         <>
           <div className="grid gap-8">
             {displayedPosts.map((post, index) => {
-            // Determine accent color based on category
-            const accentColor = 
-              post.category === "tech" ? "mist" :
-              post.category === "creative" ? "ember" : 
-              "gradient-to-r from-mist to-ember";
-            
-            const borderColor = 
-              post.category === "tech" ? "border-t-mist" :
-              post.category === "creative" ? "border-t-ember" :
-              "border-t-transparent";
-
             return (
               <article
                 key={post.slug}
-                className={`section card-hover animate-on-scroll relative ${borderColor !== "border-t-transparent" ? borderColor : ""}`}
-                style={{ 
-                  animationDelay: `${0.1 + index * 0.1}s`,
-                  borderTop: post.category === "both" 
-                    ? "2px solid transparent"
-                    : post.category === "tech"
-                    ? "2px solid rgba(78, 177, 176, 0.4)"
-                    : post.category === "creative"
-                    ? "2px solid rgba(230, 169, 58, 0.4)"
-                    : undefined,
-                }}
+                className="section card-hover animate-on-scroll relative overflow-hidden"
+                style={{ animationDelay: `${0.1 + index * 0.1}s` }}
               >
-                {post.category === "both" && (
-                  <div 
-                    className="absolute top-0 left-0 right-0 h-[2px]"
-                    style={{
-                      background: "linear-gradient(to right, rgba(78, 177, 176, 0.4), rgba(230, 169, 58, 0.4))"
-                    }}
-                  />
-                )}
+                <div className="accent-rule opacity-50" />
                 <Link href={`/blog/${post.slug}`} className="section-pad block group">
                   <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-3">
                     <div className="flex-1">
@@ -91,13 +65,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
                           {post.tags.map((tag) => (
                             <span
                               key={tag}
-                              className={`text-xs px-2 py-1 rounded ${
-                                post.category === "tech"
-                                  ? "bg-mist/10 text-mist"
-                                  : post.category === "creative"
-                                  ? "bg-ember/10 text-ember"
-                                  : "bg-gradient-to-r from-mist/10 to-ember/10 text-neutral-300"
-                              }`}
+                              className="tag"
                             >
                               {tag}
                             </span>
@@ -126,18 +94,8 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
                   )}
 
                   <div className="mt-4 inline-flex items-center gap-2 text-sm font-medium group-hover:gap-3 transition-all">
-                    <span className={
-                      post.category === "tech" ? "text-mist" :
-                      post.category === "creative" ? "text-ember" :
-                      "bg-gradient-to-r from-mist to-ember bg-clip-text text-transparent"
-                    }>
-                      Read more
-                    </span>
-                    <span className={
-                      post.category === "tech" ? "text-mist" :
-                      post.category === "creative" ? "text-ember" :
-                      "text-neutral-400"
-                    }>→</span>
+                    <span className="text-ember">Read more</span>
+                    <span className="text-ember">→</span>
                   </div>
                 </Link>
               </article>
@@ -150,7 +108,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
             <div className="text-center animate-on-scroll" style={{ animationDelay: '0.3s' }}>
               <button
                 onClick={loadMore}
-                className="inline-flex items-center justify-center gap-2 rounded-md font-medium px-6 py-3 transition-all duration-300 ease-out hover:scale-105 active:scale-95 bg-gradient-to-r from-mist to-ember text-bark hover:shadow-lg"
+                className="inline-flex items-center justify-center gap-2 rounded-md font-medium px-6 py-3 transition-all duration-300 ease-out hover:scale-105 active:scale-95 bg-ember text-bark hover:shadow-glowEmber"
               >
                 Load More Posts
               </button>

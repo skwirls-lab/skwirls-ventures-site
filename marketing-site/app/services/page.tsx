@@ -92,7 +92,7 @@ export default function Services() {
       {/* Header */}
       <header className="grid items-start gap-10 md:grid-cols-[1.3fr_1fr] animate-fade-in">
         <div>
-          <div className="kicker text-mist">For small businesses</div>
+          <div className="kicker">For small businesses</div>
           <h1 className="h1 mt-3">Get found. Win customers. Run smoother.</h1>
           <p className="lead mt-5">
             Most small business owners didn’t start a business to manage marketing, admin and tech.
@@ -100,7 +100,7 @@ export default function Services() {
             customers, and take care of the behind-the-scenes work so you can focus on what you do best.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Button href="/consult" variant="tech" className="px-5 py-2.5 font-semibold">Book a free consult</Button>
+            <Button href="/consult" variant="creative" className="px-5 py-2.5 font-semibold">Book a free consult</Button>
             <Button href="#work" variant="outline" className="px-5 py-2.5">See recent work</Button>
           </div>
         </div>
@@ -123,7 +123,7 @@ export default function Services() {
       {steps.map((step, i) => (
         <section key={step.id} id={step.id} className="grid scroll-mt-24 items-center gap-10 md:grid-cols-2">
           <div className={i % 2 === 1 ? "md:order-last" : ""}>
-            <div className="kicker text-mist">{step.label}</div>
+            <div className="kicker">{step.label}</div>
             <h2 className="h2 mt-2">{step.title}</h2>
             <p className="mt-4 text-neutral-300">{step.body}</p>
             <ul className="mt-5 space-y-2 text-neutral-200">
@@ -140,9 +140,9 @@ export default function Services() {
 
       {/* Thrive */}
       <section className="section relative overflow-hidden">
-        <div className="absolute left-0 right-0 top-0 h-[2px] bg-mist/60" />
+        <div className="accent-rule" />
         <div className="section-pad text-center">
-          <div className="kicker text-mist">Thrive</div>
+          <div className="kicker">Thrive</div>
           <h2 className="h2 mt-2">Do more of what you love</h2>
           <p className="lead mx-auto mt-4">
             When everything behind the scenes is working, your business stops feeling overwhelming.
@@ -200,7 +200,7 @@ export default function Services() {
 
       {/* CTA */}
       <section className="section relative overflow-hidden">
-        <div className="absolute left-0 right-0 top-0 h-[2px] bg-gradient-to-r from-ember to-mist" />
+        <div className="accent-rule" />
         <div className="section-pad text-center">
           <h2 className="h2">Let’s talk about your business</h2>
           <p className="lead mx-auto mt-4">
@@ -208,7 +208,7 @@ export default function Services() {
             ideas you can use whether or not we work together.
           </p>
           <div className="mt-6 flex justify-center">
-            <Button href="/consult" variant="tech" className="px-6 py-3 font-semibold">Book a free consult</Button>
+            <Button href="/consult" variant="creative" className="px-6 py-3 font-semibold">Book a free consult</Button>
           </div>
           <p className="mt-6 font-display text-lg italic text-neutral-400">Stay rooted. Keep climbing.</p>
         </div>

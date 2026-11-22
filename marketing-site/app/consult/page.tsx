@@ -58,10 +58,10 @@ export default function ConsultPage() {
   };
 
   return (
-    <div className="space-y-12 bg-tech-animated">
+    <div className="space-y-12">
       {/* Header */}
       <header className="space-y-3 animate-fade-in">
-        <Link href="/services" className="text-mist hover:text-mistDeep text-sm inline-flex items-center gap-2 mb-4">
+        <Link href="/services" className="text-ember hover:text-cream text-sm inline-flex items-center gap-2 mb-4">
           ← Back to Services
         </Link>
         <h1 className="h1 font-display">Book a Consultation</h1>
@@ -86,7 +86,7 @@ export default function ConsultPage() {
                 required
                 value={formData.name}
                 onChange={handleChange}
-                className="w-full px-4 py-3 bg-barkSurface border border-barkSurface rounded-lg text-neutral-100 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-mist focus:border-transparent transition-all"
+                className="w-full px-4 py-3 bg-barkSurface border border-barkSurface rounded-lg text-neutral-100 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-ember focus:border-transparent transition-all"
                 placeholder="John Doe"
               />
             </div>
@@ -103,7 +103,7 @@ export default function ConsultPage() {
                 required
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full px-4 py-3 bg-barkSurface border border-barkSurface rounded-lg text-neutral-100 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-mist focus:border-transparent transition-all"
+                className="w-full px-4 py-3 bg-barkSurface border border-barkSurface rounded-lg text-neutral-100 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-ember focus:border-transparent transition-all"
                 placeholder="john@example.com"
               />
             </div>
@@ -119,7 +119,7 @@ export default function ConsultPage() {
                 name="businessName"
                 value={formData.businessName}
                 onChange={handleChange}
-                className="w-full px-4 py-3 bg-barkSurface border border-barkSurface rounded-lg text-neutral-100 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-mist focus:border-transparent transition-all"
+                className="w-full px-4 py-3 bg-barkSurface border border-barkSurface rounded-lg text-neutral-100 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-ember focus:border-transparent transition-all"
                 placeholder="Your Business Name"
               />
             </div>
@@ -135,7 +135,7 @@ export default function ConsultPage() {
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                className="w-full px-4 py-3 bg-barkSurface border border-barkSurface rounded-lg text-neutral-100 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-mist focus:border-transparent transition-all"
+                className="w-full px-4 py-3 bg-barkSurface border border-barkSurface rounded-lg text-neutral-100 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-ember focus:border-transparent transition-all"
                 placeholder="(555) 123-4567"
               />
             </div>
@@ -151,7 +151,7 @@ export default function ConsultPage() {
                 required
                 value={formData.service}
                 onChange={handleChange}
-                className="w-full px-4 py-3 bg-barkSurface border border-barkSurface rounded-lg text-neutral-100 focus:outline-none focus:ring-2 focus:ring-mist focus:border-transparent transition-all"
+                className="w-full px-4 py-3 bg-barkSurface border border-barkSurface rounded-lg text-neutral-100 focus:outline-none focus:ring-2 focus:ring-ember focus:border-transparent transition-all"
               >
                 <option value="">Select a service...</option>
                 <option value="reach">REACH - Get Found Online</option>
@@ -174,7 +174,7 @@ export default function ConsultPage() {
                 value={formData.message}
                 onChange={handleChange}
                 rows={6}
-                className="w-full px-4 py-3 bg-barkSurface border border-barkSurface rounded-lg text-neutral-100 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-mist focus:border-transparent transition-all resize-none"
+                className="w-full px-4 py-3 bg-barkSurface border border-barkSurface rounded-lg text-neutral-100 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-ember focus:border-transparent transition-all resize-none"
                 placeholder="Tell me about your business, what challenges you're facing, and what you're hoping to achieve..."
               />
             </div>
@@ -184,7 +184,7 @@ export default function ConsultPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-md font-medium px-4 py-3 transition-all duration-300 ease-out hover:scale-105 active:scale-95 bg-mist text-bark hover:shadow-glowMist disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-md font-medium px-4 py-3 transition-all duration-300 ease-out hover:scale-105 active:scale-95 bg-ember text-bark hover:shadow-glowEmber disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
               >
                 {isSubmitting ? "Sending..." : "Submit Consultation Request"}
               </button>
