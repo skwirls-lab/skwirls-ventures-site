@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   title: "Skwirls Ventures — John “Skwirls” Crowley",
   description:
     "Skwirls Ventures is the studio of John “Skwirls” Crowley: the world of Sylvanholt, games and apps, and hands-on help for small businesses that want to get found online and run smoother.",
+  alternates: {
+    types: { "application/rss+xml": [{ url: "/feed.xml", title: "Skwirls Ventures Journal" }] },
+  },
   icons: {
     icon: [
       { url: "/icon.png", sizes: "48x48", type: "image/png" },
