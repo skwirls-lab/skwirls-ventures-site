@@ -32,6 +32,10 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
         <p className="lead text-neutral-300">
           Life, work, projects, and everything in between.
         </p>
+        <p className="text-sm text-neutral-400">
+          Use a feed reader?{" "}
+          <a href="/feed.xml" className="text-link">Subscribe by RSS</a>
+        </p>
       </header>
 
       {/* Blog Posts Grid */}

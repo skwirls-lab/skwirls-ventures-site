@@ -23,6 +23,7 @@ export default function Footer() {
             ))}
             <li><Link href="/consult" className="nav-link">Book a consult</Link></li>
             <li><Link href="/membership" className="nav-link">Membership</Link></li>
+            <li><a href="/feed.xml" className="nav-link">Journal RSS feed</a></li>
           </ul>
         </nav>
 
